@@ -1,0 +1,178 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+@font-face {
+  font-family: "Instrument Serif Fallback";
+  src: local("Georgia"), local("Times New Roman"), local("Liberation Serif");
+  font-style: normal;
+  size-adjust: 70.5%;
+  ascent-override: 118%;
+  descent-override: 26%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Instrument Serif Fallback";
+  src: local("Georgia Italic"), local("Times New Roman Italic"), local("Georgia"), local("Liberation Serif");
+  font-style: italic;
+  size-adjust: 70.5%;
+  ascent-override: 118%;
+  descent-override: 26%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Switzer Fallback";
+  src: local("Inter"), local("Helvetica Neue"), local("Arial"), local("Liberation Sans");
+  font-weight: 400 700;
+  size-adjust: 95%;
+}
+
+@font-face {
+  font-family: "Barlow Condensed Fallback";
+  src: local("Arial Narrow"), local("Liberation Sans Narrow"), local("Arial");
+  font-weight: 500 900;
+  size-adjust: 88%;
+  ascent-override: 100%;
+  descent-override: 20%;
+  line-gap-override: 0%;
+}
+
+@theme {
+  --font-serif: "Instrument Serif", "Instrument Serif Fallback", Georgia, "Times New Roman", serif;
+  --font-sans: "Switzer", "Switzer Fallback", "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-brand: "League Gothic", sans-serif;
+  --font-masthead: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  --font-meta: "Oswald", sans-serif;
+  --font-mono: initial;
+
+  /* Editorial Color System */
+  --color-obsidian: #111110;
+  --color-limestone: #f3f1ec;
+  --color-sand: #eae6de;
+  --color-bone: #f3f1ec;
+  --color-charcoal: #2e2d2b;
+  --color-slate: #4a4844;
+  --color-stone: #65625d;
+  --color-hairline: #d8d5ce;
+  --color-terracotta: #9e4428;
+  --color-ink: #111110;
+
+  /* Global 5-Step Portfolio Fluid Scale (1920px max targets -> laptop/mobile floors) */
+  --text-h1: clamp(48px, 16.8vw, 324px);
+  --text-h2: clamp(40px, 7.8vw, 150px);
+  --text-body-1: clamp(16px, 1.65vw, 32px);
+  --text-button: clamp(16px, 1.45vw, 28px);
+  --text-link: clamp(14px, 1.25vw, 24px);
+  --text-brand: clamp(24px, 1.6vw, 32px);
+  --text-discipline: clamp(14px, 0.95vw, 18px);
+  --text-meta: clamp(12px, 0.85vw, 16px);
+
+  /* Discrete Scale Anchors: 12, 14, 16, 18, 20, 24, 30, 36, 48, 60, 72 px */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+  --text-6xl: 3.75rem;
+  --text-7xl: 4.5rem;
+
+  /* Strict 4px Architectural Spacing Grid Tokens: 4, 8, 12, 16, 24, 32, 48, 64, 96 px */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+}
+
+:root {
+  --font-meta: "Oswald", sans-serif;
+  --text-h1: clamp(48px, 16.8vw, 324px);
+  --text-h2: clamp(40px, 7.8vw, 150px);
+  --text-body-1: clamp(16px, 1.65vw, 32px);
+  --text-button: clamp(16px, 1.45vw, 28px);
+  --text-link: clamp(14px, 1.25vw, 24px);
+  --text-brand: clamp(24px, 1.6vw, 32px);
+  --text-discipline: clamp(14px, 0.95vw, 18px);
+  --text-meta: clamp(12px, 0.85vw, 16px);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #f3f1ec;
+    color: #111110;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  html[data-scroll-locked="true"],
+  html[data-scroll-locked="true"] body {
+    overflow: clip;
+    overscroll-behavior: none;
+  }
+}
+
+@layer components {
+  .prose-editorial {
+    font-family: var(--font-sans);
+    font-size: var(--text-body-1);
+    line-height: 1.35;
+    max-width: 30ch;
+  }
+
+  .section-heading {
+    font-family: var(--font-meta);
+    font-size: var(--text-h2);
+    font-weight: 600;
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: #111110;
+  }
+
+  .meta-label {
+    font-family: var(--font-meta);
+    font-size: var(--text-meta);
+    font-weight: 400;
+    line-height: 1.3;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+  }
+
+  .brand-wordmark {
+    font-family: var(--font-brand);
+    font-weight: 400;
+    font-variation-settings: "wdth" 100;
+    font-size: var(--text-brand);
+    line-height: 1;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #111110;
+  }
+}
+
+.obsidian-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+  opacity: 0.02;
+}

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Sanush — UI/UX, 3D Motion &amp; Full-Stack</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111110'/%3E%3C/svg%3E"
+    />
+
+    <!-- Zero-flash initial paint state before stylesheet/React hydration -->
+    <style>
+      html,
+      body {
+        margin: 0;
+        background-color: #f3f1ec;
+        color: #111110;
+      }
+    </style>
+    <script>
+      (function () {
+        try {
+          var reducedMotion =
+            typeof window.matchMedia === "function" &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          document.documentElement.dataset.introState = reducedMotion
+            ? "done"
+            : "pending";
+        } catch (_) {
+          document.documentElement.dataset.introState = "pending";
+        }
+      })();
+    </script>
+
+    <!-- Editorial typography: Instrument Serif (400 + 400i), League Gothic (brand wordmark), Barlow Condensed (masthead), Oswald (metadata/titles), Switzer (400..700) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+    <link
+      id="fonts-google"
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap"
+    />
+    <link
+      id="fonts-brand"
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=League+Gothic:wdth@75..100&display=swap"
+    />
+    <link
+      id="fonts-masthead"
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&display=swap"
+    />
+    <link
+      id="fonts-meta"
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&display=swap"
+    />
+    <link
+      id="fonts-fontshare"
+      rel="stylesheet"
+      href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap"
+    />
+    <script>
+      (function () {
+        if (!document.fonts || typeof document.fonts.load !== "function") return;
+        var gf = document.getElementById("fonts-google");
+        var fb = document.getElementById("fonts-brand");
+        var fm = document.getElementById("fonts-masthead");
+        var ft = document.getElementById("fonts-meta");
+        var fs = document.getElementById("fonts-fontshare");
+        function warmGoogle() {
+          document.fonts.load('400 72px "Instrument Serif"').catch(function () {});
+          document.fonts.load('italic 400 72px "Instrument Serif"').catch(function () {});
+        }
+        function warmBrand() {
+          document.fonts.load('400 24px "League Gothic"').catch(function () {});
+        }
+        function warmMasthead() {
+          document.fonts.load('800 120px "Barlow Condensed"').catch(function () {});
+        }
+        function warmMeta() {
+          document.fonts.load('400 14px "Oswald"').catch(function () {});
+          document.fonts.load('500 16px "Oswald"').catch(function () {});
+        }
+        function warmFontshare() {
+          document.fonts.load('400 16px "Switzer"').catch(function () {});
+          document.fonts.load('500 12px "Switzer"').catch(function () {});
+          document.fonts.load('600 20px "Switzer"').catch(function () {});
+          document.fonts.load('700 16px "Switzer"').catch(function () {});
+        }
+        if (gf) {
+          if (gf.sheet) warmGoogle();
+          else gf.addEventListener("load", warmGoogle, { once: true });
+        }
+        if (fb) {
+          if (fb.sheet) warmBrand();
+          else fb.addEventListener("load", warmBrand, { once: true });
+        }
+        if (fm) {
+          if (fm.sheet) warmMasthead();
+          else fm.addEventListener("load", warmMasthead, { once: true });
+        }
+        if (ft) {
+          if (ft.sheet) warmMeta();
+          else ft.addEventListener("load", warmMeta, { once: true });
+        }
+        if (fs) {
+          if (fs.sheet) warmFontshare();
+          else fs.addEventListener("load", warmFontshare, { once: true });
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
