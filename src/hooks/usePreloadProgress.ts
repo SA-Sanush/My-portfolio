@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { assetUrl } from "../lib/assetUrl";
 
-export const HERO_PORTRAIT_PATH = assetUrl("images/sanush-portrait.png");
+export const HERO_PORTRAIT_PATH = assetUrl("images/sanush-portrait.webp");
 
 const MIN_SWEEP_MS = 3500;
 const MAX_CEILING_MS = 4000;

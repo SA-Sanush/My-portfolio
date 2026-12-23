@@ -574,7 +574,8 @@ export function Act01Hero({
               alt="Monochrome cutout portrait of Sanush"
               width={1024}
               height={977}
-              decoding="async"
+              decoding="sync"
+              fetchPriority="high"
               style={{ filter: "contrast(1.02) sepia(0.04)" }}
               className="block h-auto w-full object-contain object-bottom will-change-transform md:h-[clamp(280px,36vw,400px)] xl:h-[clamp(360px,min(64vh,36vw),620px)] md:w-auto"
             />
