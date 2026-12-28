@@ -475,8 +475,34 @@ function StudioScene({
   prefersReducedMotion,
   pointerRef,
 }: StudioSceneProps) {
-  const { camera } = useThree();
+  const { camera, size } = useThree();
   const lookAtVec = useRef(new THREE.Vector3(...ESTABLISH_PRESET.target));
+
+  // Preserve desktop horizontal framing on narrow mobile/portrait viewports
+  useEffect(() => {
+    if (!(camera instanceof THREE.PerspectiveCamera)) return;
+    const aspect = size.width / Math.max(size.height, 1);
+    const baseFov = 42;
+    const targetAspect = 1.45;
+    const nextFov =
+      aspect < targetAspect
+        ? THREE.MathUtils.clamp(
+            THREE.MathUtils.radToDeg(
+              2 *
+                Math.atan(
+                  Math.tan(THREE.MathUtils.degToRad(baseFov / 2)) *
+                    (targetAspect / Math.max(aspect, 0.45)),
+                ),
+            ),
+            baseFov,
+            72,
+          )
+        : baseFov;
+    if (Math.abs(camera.fov - nextFov) > 0.1) {
+      camera.fov = nextFov;
+      camera.updateProjectionMatrix();
+    }
+  }, [camera, size.width, size.height]);
   const smoothPointerRef = useRef({ x: 0, y: 0 });
   const transitionElapsedRef = useRef(0);
   const switchBoostRef = useRef(0);

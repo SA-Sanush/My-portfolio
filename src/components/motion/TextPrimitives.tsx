@@ -143,7 +143,7 @@ export function EyebrowReveal({
   return (
     <motion.div
       {...motionProps}
-      transition={{ duration: 0.85, delay, ease: APPLE_SETTLE }}
+      transition={{ duration: 0.35, delay: Math.min(delay, 0.08), ease: APPLE_SETTLE }}
       className={`will-change-transform ${className}`}
     >
       {children}
@@ -200,7 +200,7 @@ export function EditorialLineReveal({
   return (
     <motion.div
       {...motionProps}
-      transition={{ duration: 0.8, delay, ease: PARAGRAPH_EASE }}
+      transition={{ duration: 0.45, delay: Math.min(delay, 0.08), ease: PARAGRAPH_EASE }}
       className={`will-change-transform ${className}`}
     >
       {children}
