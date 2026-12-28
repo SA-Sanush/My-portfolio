@@ -101,14 +101,14 @@ export function ScreeningPlateModal({
             className="obsidian-grain pointer-events-none fixed inset-0"
           />
 
-          <div className="relative z-10 mx-auto w-full max-w-[1920px] px-6 py-6 md:px-12 md:py-8 lg:px-16">
+          <div className="relative z-10 mx-auto w-full max-w-[1920px] px-6 pt-6 pb-16 md:px-12 md:pt-8 md:pb-24 lg:px-16">
             {/* 1. Top Title / Brand Header */}
             <header className="flex flex-col gap-[16px] md:flex-row md:items-start md:justify-between">
               <div>
                 <h2
                   id="screening-modal-title"
                   data-testid="inspection-project-title"
-                  className="m-0 mb-2 pb-1 font-masthead text-h2 font-extrabold leading-[0.98] tracking-[-0.02em] text-[#111110]"
+                  className="m-0 mb-2 pb-1 font-masthead text-h2 font-extrabold leading-[1.08] tracking-[-0.02em] text-[#111110]"
                 >
                   <MaskedDisplayReveal text={project.title} trigger="mount" settle />
                 </h2>
@@ -248,7 +248,7 @@ export function ScreeningPlateModal({
           <ContactSection
             insideModal
             scrollContainerRef={modalScrollRef}
-            className="relative z-10 mt-16 pb-16 md:mt-24 md:pb-20 lg:mt-28"
+            className="relative z-10 mt-12 pb-24 md:mt-16 md:pb-28 lg:mt-20"
           />
         </motion.div>
       )}

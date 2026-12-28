@@ -310,48 +310,31 @@ export function Act01Hero({
             }
             className="block w-full"
           >
-            <span className="block overflow-hidden py-[4px] -my-[4px]">
-              <span
+            <span className="block py-[4px]">
+              <motion.span
                 data-testid="hero-masthead-text"
+                initial={shouldAnimateEntrance ? { opacity: 0, y: 10 } : false}
+                animate={
+                  !shouldAnimateEntrance || revealStarted
+                    ? { opacity: 1, y: 0 }
+                    : { opacity: 0, y: 10 }
+                }
+                transition={
+                  shouldAnimateEntrance
+                    ? {
+                        duration: 0.25,
+                        delay: 0,
+                        ease: APPLE_SETTLE,
+                      }
+                    : { duration: 0 }
+                }
                 style={
                   fittedFontPx !== null ? { fontSize: `${fittedFontPx}px` } : undefined
                 }
-                className="inline-block whitespace-nowrap text-left text-[min(var(--text-h1),calc((100vw-48px)*0.165))] leading-[0.85] tracking-[-0.02em] md:text-[min(var(--text-h1),calc((100vw-96px)*0.165))]"
+                className="inline-block whitespace-nowrap text-left text-[min(var(--text-h1),calc((100vw-48px)*0.165))] leading-[0.95] tracking-[-0.02em] will-change-[opacity,transform] md:text-[min(var(--text-h1),calc((100vw-96px)*0.165))]"
               >
-                {Array.from("DESIGN ENGINEER").map((ch, idx) =>
-                  ch === " " ? (
-                    <span key={`space-${idx}`}>{"\u00A0"}</span>
-                  ) : (
-                    <span
-                      key={`${ch}-${idx}`}
-                      className="inline-block overflow-hidden align-top"
-                    >
-                      <motion.span
-                        initial={
-                          shouldAnimateEntrance ? { y: "-108%" } : false
-                        }
-                        animate={
-                          !shouldAnimateEntrance || revealStarted
-                            ? { y: "0%" }
-                            : { y: "-108%" }
-                        }
-                        transition={
-                          shouldAnimateEntrance
-                            ? {
-                                duration: 0.72,
-                                delay: revealStarted ? 0.04 + idx * 0.016 : 0,
-                                ease: APPLE_SETTLE,
-                              }
-                            : { duration: 0 }
-                        }
-                        className="inline-block will-change-transform"
-                      >
-                        {ch}
-                      </motion.span>
-                    </span>
-                  ),
-                )}
-              </span>
+                DESIGN ENGINEER
+              </motion.span>
             </span>
           </motion.span>
         </h1>
@@ -465,7 +448,7 @@ export function Act01Hero({
           {/* Bottom Baseline Split — Social icons centered in left field, `Selected work ↓` centered in right field */}
           <div
             data-testid="hero-action-row"
-            className={`mt-[24px] flex items-center justify-between md:mt-0 md:pb-[clamp(44px,7.5vh,88px)] ${SIDE_FIELD_GRID_CLASS}`}
+            className={`mt-[24px] mb-[16px] flex items-center justify-between md:mt-0 md:mb-0 md:pb-[clamp(44px,7.5vh,88px)] ${SIDE_FIELD_GRID_CLASS}`}
           >
             <motion.div
               data-testid="hero-social-col"

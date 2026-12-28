@@ -106,7 +106,7 @@ export function Act02ScreeningRoom() {
       >
         <div
           data-testid={`screening-plate-${activeProject.id}`}
-          className="relative h-[calc(100svh-72px)] min-h-[520px] w-full lg:h-[calc(100dvh-80px)]"
+          className="relative h-[calc(100svh-72px)] min-h-[520px] w-full overflow-hidden lg:h-[calc(100dvh-80px)]"
         >
           <StudioMonitorStage
             activeIndex={activeIndex}
@@ -134,25 +134,25 @@ export function Act02ScreeningRoom() {
             <div className="mx-auto flex w-full max-w-[1920px] flex-col gap-6 px-6 pb-6 md:flex-row md:items-end md:justify-between md:px-12 md:pb-10 lg:px-16 lg:pb-12">
               {/* Bottom-Left: Plate Counter + Active Project Title & Discipline Line */}
               <div className="pointer-events-auto flex flex-col items-start">
-                <div className="overflow-hidden">
+                <div>
                   <AnimatePresence mode="wait">
                     <motion.p
                       key={activeProject.id}
-                      initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+                      initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={
                         prefersReducedMotion
                           ? { opacity: 0 }
                           : {
                               opacity: 0,
-                              y: -10,
-                              transition: { duration: 0.24, ease: APPLE_MICRO },
+                              y: -6,
+                              transition: { duration: 0.18, ease: APPLE_MICRO },
                             }
                       }
                       transition={
                         prefersReducedMotion
                           ? { duration: 0 }
-                          : { duration: 0.42, ease: APPLE_SETTLE }
+                          : { duration: 0.24, ease: APPLE_SETTLE }
                       }
                       className="m-0 font-meta text-meta font-semibold uppercase tracking-[0.12em] text-[#EA7B52] [text-shadow:0_1px_6px_rgba(17,17,16,0.45)]"
                     >
@@ -162,29 +162,29 @@ export function Act02ScreeningRoom() {
                   </AnimatePresence>
                 </div>
 
-              <div className="overflow-hidden">
+              <div>
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeProject.id}
-                    initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+                    initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={
                       prefersReducedMotion
                         ? { opacity: 0 }
                         : {
                             opacity: 0,
-                            y: -14,
-                            transition: { duration: 0.26, ease: APPLE_DECEL },
+                            y: -8,
+                            transition: { duration: 0.18, ease: APPLE_DECEL },
                           }
                     }
                     transition={
                       prefersReducedMotion
                         ? { duration: 0 }
-                        : { duration: 0.48, ease: APPLE_SETTLE }
+                        : { duration: 0.24, ease: APPLE_SETTLE }
                     }
                     className="mt-2 flex flex-col items-start"
                   >
-                    <h3 className="m-0 pb-1 font-masthead text-[clamp(32px,3.6vw,60px)] font-extrabold leading-[0.98] tracking-[-0.015em] text-[#F3F1EC] [text-shadow:0_2px_12px_rgba(17,17,16,0.45)]">
+                    <h3 className="m-0 pb-1 font-masthead text-[clamp(30px,3.6vw,60px)] font-extrabold leading-[1.08] tracking-[-0.015em] text-[#F3F1EC] [text-shadow:0_2px_12px_rgba(17,17,16,0.45)]">
                       {activeProject.title}
                     </h3>
 

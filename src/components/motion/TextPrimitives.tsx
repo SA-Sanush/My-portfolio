@@ -1,8 +1,5 @@
 import {
-  useCallback,
-  useLayoutEffect,
   useRef,
-  useState,
   type AnchorHTMLAttributes,
   type ButtonHTMLAttributes,
   type CSSProperties,
@@ -38,58 +35,9 @@ interface MaskedDisplayRevealProps {
   scrollContainerRef?: RefObject<HTMLElement | null>;
 }
 
-interface ScrollMaskedCharProps {
-  char: string;
-  charIndex: number;
-  totalChars: number;
-  progress: MotionValue<number>;
-  maskClassName?: string;
-  charClassName?: string;
-  charStyle?: CSSProperties;
-  maskRef?: (el: HTMLSpanElement | null) => void;
-}
-
-function ScrollMaskedChar({
-  char,
-  charIndex,
-  totalChars,
-  progress,
-  maskClassName = "",
-  charClassName = "",
-  charStyle,
-  maskRef,
-}: ScrollMaskedCharProps) {
-  const denom = Math.max(totalChars - 1, 1);
-  const start = (charIndex / denom) * 0.38;
-  const end = Math.min(1, start + 0.62);
-  const y = useTransform(progress, [start, end], ["-108%", "0%"]);
-
-  return (
-    <span
-      ref={maskRef}
-      className={`inline-block overflow-hidden align-top ${maskClassName}`}
-    >
-      <motion.span
-        style={{ y, ...charStyle }}
-        className={`inline-block will-change-transform ${charClassName}`}
-      >
-        {char}
-      </motion.span>
-    </span>
-  );
-}
-
-interface GradientMetrics {
-  width: number;
-  height: number;
-  offsets: Array<{ left: number; top: number }>;
-}
-
 /**
- * GPU-composited letter-by-letter top-edge dropdown reveal for monumental display headlines.
- * Each letter drops down from behind an invisible top mask (`overflow-hidden`, `y: "-108%" -> "0%"`).
- * When `trigger="view"`, scrubs smoothly with damped scroll progress (`useScroll` + `useSpring`)
- * so letters drop in on scroll down and retract upward in reverse on scroll up.
+ * GPU-composited crisp opacity + subtle settle reveal (`<= 240ms`, zero mid-letter clip masks)
+ * so display headlines stay sharp and unclipped on desktop and high-refresh mobile touch scrolling.
  */
 export function MaskedDisplayReveal({
   text,
@@ -97,193 +45,56 @@ export function MaskedDisplayReveal({
   trigger = "view",
   isVisible = true,
   delay = 0,
-  stagger = 0.022,
-  duration = 0.95,
+  duration = 0.24,
   settle = false,
   gradient,
-  scrollContainerRef,
 }: MaskedDisplayRevealProps) {
   const prefersReducedMotion = Boolean(useReducedMotion());
-  const containerRef = useRef<HTMLSpanElement | null>(null);
-  const maskRefs = useRef<Array<HTMLSpanElement | null>>([]);
-  const [gradientMetrics, setGradientMetrics] = useState<GradientMetrics | null>(null);
-
-  const words = text.trim().split(/\s+/);
-  const totalChars = words.reduce((sum, w) => sum + w.length, 0);
   const ease = settle ? APPLE_SETTLE : APPLE_EASE;
+  const clampedDuration = Math.min(duration, 0.24);
 
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    ...(scrollContainerRef ? { container: scrollContainerRef } : {}),
-    offset: ["start 94%", "start 55%"],
-  });
-  const smoothProgress = useSpring(scrollYProgress, SCROLL_SPRING);
-
-  const measureGradient = useCallback(() => {
-    if (!gradient || prefersReducedMotion) return;
-    const container = containerRef.current;
-    if (!container) return;
-    const containerRect = container.getBoundingClientRect();
-    if (containerRect.width <= 0 || containerRect.height <= 0) return;
-
-    const offsets: Array<{ left: number; top: number }> = [];
-    for (let i = 0; i < totalChars; i += 1) {
-      const el = maskRefs.current[i];
-      if (!el) {
-        offsets.push({ left: 0, top: 0 });
-        continue;
-      }
-      const r = el.getBoundingClientRect();
-      offsets.push({
-        left: r.left - containerRect.left,
-        top: r.top - containerRect.top,
-      });
-    }
-
-    setGradientMetrics({
-      width: containerRect.width,
-      height: containerRect.height,
-      offsets,
-    });
-  }, [gradient, prefersReducedMotion, totalChars]);
-
-  useLayoutEffect(() => {
-    if (!gradient || prefersReducedMotion) return;
-    measureGradient();
-
-    const container = containerRef.current;
-    const observer =
-      typeof ResizeObserver !== "undefined" && container
-        ? new ResizeObserver(() => measureGradient())
-        : null;
-    if (container && observer) {
-      observer.observe(container);
-    }
-
-    const fontSet = typeof document !== "undefined" ? document.fonts : undefined;
-    let cancelled = false;
-    const handleFontsDone = () => {
-      if (!cancelled) measureGradient();
-    };
-    fontSet?.ready.then(handleFontsDone).catch(handleFontsDone);
-    fontSet?.addEventListener?.("loadingdone", handleFontsDone);
-
-    return () => {
-      cancelled = true;
-      observer?.disconnect();
-      fontSet?.removeEventListener?.("loadingdone", handleFontsDone);
-    };
-  }, [gradient, measureGradient, prefersReducedMotion]);
-
-  const getCharStyle = (idx: number): CSSProperties | undefined => {
-    if (!gradient) return undefined;
-    if (!gradientMetrics) {
-      return {
-        backgroundImage: gradient,
-        backgroundSize: "100% 100%",
-      };
-    }
-    const offset = gradientMetrics.offsets[idx] ?? { left: 0, top: 0 };
-    return {
-      backgroundImage: gradient,
-      backgroundSize: `${gradientMetrics.width}px ${gradientMetrics.height}px`,
-      backgroundPosition: `${-offset.left}px ${-offset.top}px`,
-    };
-  };
-
-  const gradientCharClass = gradient ? "bg-clip-text text-transparent" : "";
-  const gradientMaskClass = gradient ? "pb-[0.06em]" : "";
+  const gradientClass = gradient
+    ? "inline-block bg-clip-text pb-[0.06em] text-transparent"
+    : "inline-block";
+  const gradientStyle: CSSProperties | undefined = gradient
+    ? { backgroundImage: gradient }
+    : undefined;
 
   if (prefersReducedMotion) {
     return (
-      <span
-        className={`${gradient ? "inline-block bg-clip-text pb-[0.06em] text-transparent" : ""} ${className}`}
-        style={gradient ? { backgroundImage: gradient } : undefined}
-      >
+      <span className={`${gradientClass} ${className}`} style={gradientStyle}>
         {text}
       </span>
     );
   }
 
-  let runningIndex = 0;
-
   if (trigger === "view") {
     return (
-      <span
-        ref={containerRef}
-        className={`${gradient ? "inline-block pb-[0.06em]" : ""} ${className}`}
+      <motion.span
+        initial={{ opacity: 0, y: 10 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: "some" }}
+        transition={{ duration: clampedDuration, delay: Math.min(delay, 0.08), ease }}
+        style={gradientStyle}
+        className={`${gradientClass} will-change-[opacity,transform] ${className}`}
       >
-        {words.map((word, wIdx) => {
-          const wordStart = runningIndex;
-          runningIndex += word.length;
-          return (
-            <span key={`${word}-${wIdx}`} className="inline-block whitespace-nowrap">
-              {Array.from(word).map((ch, cIdx) => {
-                const idx = wordStart + cIdx;
-                return (
-                  <ScrollMaskedChar
-                    key={`${ch}-${idx}`}
-                    char={ch}
-                    charIndex={idx}
-                    totalChars={totalChars}
-                    progress={smoothProgress}
-                    maskClassName={gradientMaskClass}
-                    charClassName={gradientCharClass}
-                    charStyle={getCharStyle(idx)}
-                    maskRef={(el) => {
-                      maskRefs.current[idx] = el;
-                    }}
-                  />
-                );
-              })}
-              {wIdx < words.length - 1 ? "\u00A0" : null}
-            </span>
-          );
-        })}
-      </span>
+        {text}
+      </motion.span>
     );
   }
 
   const shouldShow = trigger === "mount" ? true : isVisible;
 
   return (
-    <span
-      ref={containerRef}
-      className={`${gradient ? "inline-block pb-[0.06em]" : ""} ${className}`}
+    <motion.span
+      initial={{ opacity: 0, y: 10 }}
+      animate={shouldShow ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+      transition={{ duration: clampedDuration, delay: Math.min(delay, 0.08), ease }}
+      style={gradientStyle}
+      className={`${gradientClass} will-change-[opacity,transform] ${className}`}
     >
-      {words.map((word, wIdx) => {
-        const wordStart = runningIndex;
-        runningIndex += word.length;
-        return (
-          <span key={`${word}-${wIdx}`} className="inline-block whitespace-nowrap">
-            {Array.from(word).map((ch, cIdx) => {
-              const idx = wordStart + cIdx;
-              const charDelay = delay + idx * stagger;
-              return (
-                <span
-                  key={`${ch}-${idx}`}
-                  ref={(el) => {
-                    maskRefs.current[idx] = el;
-                  }}
-                  className={`inline-block overflow-hidden align-top ${gradientMaskClass}`}
-                >
-                  <motion.span
-                    initial={{ y: "-108%" }}
-                    animate={shouldShow ? { y: "0%" } : { y: "-108%" }}
-                    transition={{ duration, delay: charDelay, ease }}
-                    style={getCharStyle(idx)}
-                    className={`inline-block will-change-transform ${gradientCharClass}`}
-                  >
-                    {ch}
-                  </motion.span>
-                </span>
-              );
-            })}
-            {wIdx < words.length - 1 ? "\u00A0" : null}
-          </span>
-        );
-      })}
-    </span>
+      {text}
+    </motion.span>
   );
 }
 

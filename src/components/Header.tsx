@@ -153,7 +153,7 @@ function MobileNavDrawer({
       transition={{ duration: prefersReducedMotion ? 0 : 0.2, ease: APPLE_EASE }}
       className={`${
         isPresent ? "pointer-events-auto" : "pointer-events-none"
-      } fixed inset-x-0 top-[72px] bg-[#EAE6DE] px-[24px] py-[16px] md:hidden`}
+      } fixed inset-x-0 top-[72px] bottom-0 z-50 overflow-y-auto overscroll-contain bg-[#F3F1EC] px-[24px] py-[28px] md:hidden`}
     >
       <ul className="m-0 flex list-none flex-col gap-[4px] p-0">
         {NAV_ITEMS.map((item) => (
@@ -335,10 +335,17 @@ export function Header({
       }
     };
 
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+
     window.addEventListener("keydown", handleKeyDown);
     window.addEventListener("pointerdown", handlePointerDown);
     window.addEventListener("resize", handleResize);
     return () => {
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
       window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("pointerdown", handlePointerDown);
       window.removeEventListener("resize", handleResize);

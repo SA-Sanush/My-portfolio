@@ -87,7 +87,7 @@ export function PosterMasthead({
         <span
           ref={probeRef}
           aria-hidden="true"
-          className="pointer-events-none invisible absolute left-0 top-0 -z-10 whitespace-nowrap font-masthead text-[100px] font-extrabold uppercase leading-[0.88] tracking-[-0.02em]"
+          className="pointer-events-none invisible absolute left-0 top-0 -z-10 whitespace-nowrap font-masthead text-[100px] font-extrabold uppercase leading-[1.06] tracking-[-0.02em]"
         >
           {title}
         </span>
@@ -96,7 +96,7 @@ export function PosterMasthead({
         ref={wrapRef}
         data-testid={testId}
         style={fittedFontPx !== null ? { fontSize: `${fittedFontPx}px` } : undefined}
-        className={`mx-auto my-0 w-full select-text text-center font-masthead font-extrabold uppercase leading-[0.88] tracking-[-0.02em] lg:whitespace-nowrap ${colorClass} ${sizeClass}`}
+        className={`mx-auto my-0 w-full select-text py-[0.04em] text-center font-masthead font-extrabold uppercase leading-[1.06] tracking-[-0.02em] lg:whitespace-nowrap ${colorClass} ${sizeClass}`}
       >
         <MaskedDisplayReveal
           text={title}

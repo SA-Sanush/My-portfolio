@@ -39,11 +39,17 @@ function useMediaQuery(query: string): boolean {
   return useSyncExternalStore(subscribe, getSnapshot, () => false);
 }
 
+let introPlayedInMemory = false;
+
 function readInitialShouldPlay(): boolean {
+  if (introPlayedInMemory) return false;
   if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
     return false;
   }
   try {
+    if (window.sessionStorage?.getItem("sanush_intro_played") === "1") {
+      return false;
+    }
     return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   } catch {
     return true;
@@ -98,6 +104,12 @@ export function App() {
   const completeIntro = useCallback(() => {
     if (completedRef.current) return;
     completedRef.current = true;
+    introPlayedInMemory = true;
+    try {
+      window.sessionStorage?.setItem("sanush_intro_played", "1");
+    } catch {
+      // Ignore storage errors in restricted browsing modes.
+    }
     document.documentElement.dataset.introState = "done";
     setPhase("done");
   }, []);
