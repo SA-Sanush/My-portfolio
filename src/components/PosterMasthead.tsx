@@ -37,10 +37,6 @@ export function PosterMasthead({
     const wrap = wrapRef.current;
     const probe = probeRef.current;
     if (!wrap || !probe) return;
-    if (typeof window !== "undefined" && window.innerWidth < 1024) {
-      setFittedFontPx(null);
-      return;
-    }
 
     const availableWidth = wrap.clientWidth;
     const probeWidth = probe.getBoundingClientRect().width;
@@ -48,7 +44,7 @@ export function PosterMasthead({
 
     const targetSize = Math.min(
       maxFontPx,
-      Math.max(44, Math.floor(((availableWidth * 0.96) / probeWidth) * PROBE_FONT_PX)),
+      Math.max(28, Math.floor(((availableWidth * 0.96) / probeWidth) * PROBE_FONT_PX)),
     );
     setFittedFontPx((prev) => (prev === targetSize ? prev : targetSize));
   }, [fitToContainer, maxFontPx]);
@@ -96,7 +92,9 @@ export function PosterMasthead({
         ref={wrapRef}
         data-testid={testId}
         style={fittedFontPx !== null ? { fontSize: `${fittedFontPx}px` } : undefined}
-        className={`mx-auto my-0 w-full select-text py-[0.04em] text-center font-masthead font-extrabold uppercase leading-[1.06] tracking-[-0.02em] lg:whitespace-nowrap ${colorClass} ${sizeClass}`}
+        className={`mx-auto my-0 w-full select-text py-[0.04em] text-center font-masthead font-extrabold uppercase leading-[1.06] tracking-[-0.02em] ${
+          fitToContainer ? "whitespace-nowrap" : "lg:whitespace-nowrap"
+        } ${colorClass} ${sizeClass}`}
       >
         <MaskedDisplayReveal
           text={title}

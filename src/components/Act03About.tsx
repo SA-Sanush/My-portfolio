@@ -54,16 +54,18 @@ export function Act03About() {
             testId="about-section-heading"
             colorClass="text-[#F3F1EC]"
             sizeClass="text-[clamp(56px,16vw,300px)]"
+            fitToContainer
+            maxFontPx={300}
           />
 
           <ScrollKineticLine
             text="CALM INTERFACES BUILT WITH ARCHITECTURAL PRECISION"
-            granularity="char"
+            granularity="word"
             className="mx-auto mt-4 max-w-[38ch] text-center font-meta text-[clamp(16px,1.5vw,24px)] font-medium uppercase tracking-[0.14em] text-[#D4883A] md:mt-6"
           />
 
           {/* Hero-Mirrored Symmetrical 3-Track Stage (Left Bio, Clean Negative Space Center, Right Capabilities) */}
-          <div className="mt-12 grid grid-cols-1 gap-y-10 md:mt-16 lg:grid-cols-[1fr_minmax(220px,24vw)_1fr] lg:items-center lg:gap-x-10">
+          <div className="mt-12 grid grid-cols-1 gap-y-10 md:mt-16 md:grid-cols-[1fr_minmax(100px,16vw)_1fr] md:items-center md:gap-x-8 lg:grid-cols-[1fr_minmax(220px,24vw)_1fr] lg:gap-x-10">
             <div className="flex flex-col items-start">
               <EditorialLineReveal delay={0.18} amount={0.2}>
                 <span className="meta-label mb-4 block tracking-[0.12em] text-[#C85A32]">
@@ -89,7 +91,7 @@ export function Act03About() {
             </div>
 
             {/* Clean negative-space center column on desktop */}
-            <div aria-hidden="true" className="hidden lg:block" />
+            <div aria-hidden="true" className="hidden md:block" />
 
             <dl className="m-0 space-y-7">
               {ABOUT_CAPABILITIES.map((item, idx) => (
