@@ -56,8 +56,8 @@ export function MaskedDisplayReveal({
   trigger = "view",
   isVisible = true,
   delay = 0,
-  stagger = 0.016,
-  duration = 0.5,
+  stagger = 0.028,
+  duration = 1.05,
   settle = false,
   gradient,
   scrollContainerRef,
@@ -68,16 +68,16 @@ export function MaskedDisplayReveal({
   const [gradientMetrics, setGradientMetrics] = useState<GradientMetrics | null>(null);
 
   // Observe the unclipped outer containerRef (never the -108% translated child)
-  // so letters always trigger cleanly on desktop, mobile, and inside scrollable modals.
+  // so letters drop in smoothly on enter and reverse upward when scrolled out of view.
   const isInView = useInView(containerRef, {
     once: false,
-    amount: 0.05,
+    amount: 0.12,
     ...(scrollContainerRef ? { root: scrollContainerRef } : {}),
   });
 
   const words = text.trim().split(/\s+/);
   const totalChars = words.reduce((sum, w) => sum + w.length, 0);
-  const ease = settle ? APPLE_SETTLE : APPLE_EASE;
+  const ease = settle ? [0.16, 1, 0.3, 1] as const : APPLE_EASE;
 
   const measureGradient = useCallback(() => {
     if (!gradient || prefersReducedMotion) return;
@@ -193,7 +193,11 @@ export function MaskedDisplayReveal({
                   <motion.span
                     initial={{ y: "-108%" }}
                     animate={shouldShow ? { y: "0%" } : { y: "-108%" }}
-                    transition={{ duration, delay: charDelay, ease }}
+                    transition={{
+                      duration: shouldShow ? duration : 0.75,
+                      delay: shouldShow ? charDelay : idx * 0.014,
+                      ease,
+                    }}
                     style={getCharStyle(idx)}
                     className={`inline-block will-change-transform ${gradientCharClass}`}
                   >
@@ -255,7 +259,7 @@ export function EyebrowReveal({
   return (
     <motion.div
       {...motionProps}
-      transition={{ duration: 0.35, delay: Math.min(delay, 0.08), ease: APPLE_SETTLE }}
+      transition={{ duration: 0.65, delay: Math.min(delay, 0.12), ease: APPLE_SETTLE }}
       className={`will-change-transform ${className}`}
     >
       {children}
@@ -312,7 +316,7 @@ export function EditorialLineReveal({
   return (
     <motion.div
       {...motionProps}
-      transition={{ duration: 0.45, delay: Math.min(delay, 0.08), ease: PARAGRAPH_EASE }}
+      transition={{ duration: 0.75, delay: Math.min(delay, 0.12), ease: PARAGRAPH_EASE }}
       className={`will-change-transform ${className}`}
     >
       {children}
