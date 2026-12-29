@@ -44,7 +44,7 @@ export function PosterMasthead({
 
     const targetSize = Math.min(
       maxFontPx,
-      Math.max(28, Math.floor(((availableWidth * 0.96) / probeWidth) * PROBE_FONT_PX)),
+      Math.max(28, Math.floor(((availableWidth * 0.996) / probeWidth) * PROBE_FONT_PX)),
     );
     setFittedFontPx((prev) => (prev === targetSize ? prev : targetSize));
   }, [fitToContainer, maxFontPx]);

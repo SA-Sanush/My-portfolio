@@ -197,7 +197,8 @@ export function Act02ScreeningRoom() {
             </div>
 
             {/* Bottom-Right: Plate Tabs, Prev/Next Controls & Inspect Plate Action */}
-            <div className="pointer-events-auto flex flex-wrap items-center gap-x-8 gap-y-4 md:justify-end">
+            <div className="pointer-events-auto flex w-full flex-wrap items-center justify-between gap-x-5 gap-y-3 md:w-auto md:justify-end md:gap-x-8 md:gap-y-4">
+              <div className="flex items-center gap-6">
               <div
                 role="tablist"
                 aria-label="Select project plate"
@@ -244,6 +245,7 @@ export function Act02ScreeningRoom() {
                 >
                   Next
                 </button>
+              </div>
               </div>
 
               <MagneticUnderlineLink

@@ -495,7 +495,7 @@ function StudioScene({
                 ),
             ),
             baseFov,
-            72,
+            78,
           )
         : baseFov;
     if (Math.abs(camera.fov - nextFov) > 0.1) {

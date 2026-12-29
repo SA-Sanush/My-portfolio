@@ -102,7 +102,7 @@ export function ContactSection({
       />
 
       {/* Symmetrical Two-Column Poster Anchors */}
-      <div className="relative mt-12 grid grid-cols-1 gap-y-10 md:mt-16 lg:grid-cols-2 lg:items-end lg:gap-x-12">
+      <div className="relative mt-12 grid grid-cols-1 gap-y-10 md:mt-16 md:grid-cols-2 md:items-end md:gap-x-12">
         {/* Left Anchor: Editorial Invite + Location */}
         <div className="flex flex-col items-start">
           <EditorialLineReveal delay={0.08}>
@@ -122,7 +122,7 @@ export function ContactSection({
         </div>
 
         {/* Right Anchor: Symmetrical Email Copy & Profile Links */}
-        <div className="flex flex-col items-start lg:items-end">
+        <div className="flex flex-col items-start md:items-end">
           <MagneticUnderlineLink
             as="button"
             type="button"
