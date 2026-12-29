@@ -12,7 +12,6 @@ import {
 } from "react";
 import {
   motion,
-  useInView,
   useReducedMotion,
   useScroll,
   useSpring,
@@ -39,16 +38,63 @@ interface MaskedDisplayRevealProps {
   scrollContainerRef?: RefObject<HTMLElement | null>;
 }
 
+interface ScrollMaskedCharProps {
+  char: string;
+  charIndex: number;
+  totalChars: number;
+  progress: MotionValue<number>;
+  maskClassName?: string;
+  charClassName?: string;
+  charStyle?: CSSProperties;
+  maskRef?: (el: HTMLSpanElement | null) => void;
+}
+
+function ScrollMaskedChar({
+  char,
+  charIndex,
+  totalChars,
+  progress,
+  maskClassName = "",
+  charClassName = "",
+  charStyle,
+  maskRef,
+}: ScrollMaskedCharProps) {
+  const denom = Math.max(totalChars - 1, 1);
+  const start = (charIndex / denom) * 0.42;
+  const end = Math.min(1, start + 0.58);
+  const y = useTransform(progress, [start, end], ["-108%", "0%"]);
+
+  return (
+    <span
+      ref={maskRef}
+      className={`inline-block overflow-hidden align-top ${maskClassName}`}
+    >
+      <motion.span
+        style={{ y, ...charStyle }}
+        className={`inline-block will-change-transform ${charClassName}`}
+      >
+        {char}
+      </motion.span>
+    </span>
+  );
+}
+
 interface GradientMetrics {
   width: number;
   height: number;
   offsets: Array<{ left: number; top: number }>;
 }
 
+const TITLE_SCRUB_SPRING = {
+  stiffness: 60,
+  damping: 22,
+  mass: 0.9,
+} as const;
+
 /**
  * GPU-composited letter-by-letter top-edge dropdown reveal for monumental display headlines.
- * Each letter drops down cleanly from behind an invisible mask (`y: "-108%" -> "0%"`) on all
- * devices and settles automatically once in view (zero scroll-scrubbing freeze on mobile).
+ * When `trigger="view"`, scrubs smoothly with damped scroll progress (`useScroll` + `useSpring`)
+ * so letters drop in slowly and subtly on scroll down and reverse upward as you scroll back up.
  */
 export function MaskedDisplayReveal({
   text,
@@ -56,8 +102,8 @@ export function MaskedDisplayReveal({
   trigger = "view",
   isVisible = true,
   delay = 0,
-  stagger = 0.028,
-  duration = 1.05,
+  stagger = 0.04,
+  duration = 1.45,
   settle = false,
   gradient,
   scrollContainerRef,
@@ -67,17 +113,16 @@ export function MaskedDisplayReveal({
   const maskRefs = useRef<Array<HTMLSpanElement | null>>([]);
   const [gradientMetrics, setGradientMetrics] = useState<GradientMetrics | null>(null);
 
-  // Observe the unclipped outer containerRef (never the -108% translated child)
-  // so letters drop in smoothly on enter and reverse upward when scrolled out of view.
-  const isInView = useInView(containerRef, {
-    once: false,
-    amount: 0.12,
-    ...(scrollContainerRef ? { root: scrollContainerRef } : {}),
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    ...(scrollContainerRef ? { container: scrollContainerRef } : {}),
+    offset: ["start 98%", "start 74%"],
   });
+  const smoothProgress = useSpring(scrollYProgress, TITLE_SCRUB_SPRING);
 
   const words = text.trim().split(/\s+/);
   const totalChars = words.reduce((sum, w) => sum + w.length, 0);
-  const ease = settle ? [0.16, 1, 0.3, 1] as const : APPLE_EASE;
+  const ease = settle ? ([0.22, 1, 0.36, 1] as const) : APPLE_EASE;
 
   const measureGradient = useCallback(() => {
     if (!gradient || prefersReducedMotion) return;
@@ -166,8 +211,45 @@ export function MaskedDisplayReveal({
   }
 
   let runningIndex = 0;
-  const shouldShow =
-    trigger === "view" ? isInView : trigger === "mount" ? true : isVisible;
+
+  if (trigger === "view") {
+    return (
+      <span
+        ref={containerRef}
+        className={`${gradient ? "inline-block pb-[0.06em]" : "inline-block"} ${className}`}
+      >
+        {words.map((word, wIdx) => {
+          const wordStart = runningIndex;
+          runningIndex += word.length;
+          return (
+            <span key={`${word}-${wIdx}`} className="inline-block whitespace-nowrap">
+              {Array.from(word).map((ch, cIdx) => {
+                const idx = wordStart + cIdx;
+                return (
+                  <ScrollMaskedChar
+                    key={`${ch}-${idx}`}
+                    char={ch}
+                    charIndex={idx}
+                    totalChars={totalChars}
+                    progress={smoothProgress}
+                    maskClassName={gradientMaskClass}
+                    charClassName={gradientCharClass}
+                    charStyle={getCharStyle(idx)}
+                    maskRef={(el) => {
+                      maskRefs.current[idx] = el;
+                    }}
+                  />
+                );
+              })}
+              {wIdx < words.length - 1 ? "\u00A0" : null}
+            </span>
+          );
+        })}
+      </span>
+    );
+  }
+
+  const shouldShow = trigger === "mount" ? true : isVisible;
 
   return (
     <span
@@ -193,11 +275,7 @@ export function MaskedDisplayReveal({
                   <motion.span
                     initial={{ y: "-108%" }}
                     animate={shouldShow ? { y: "0%" } : { y: "-108%" }}
-                    transition={{
-                      duration: shouldShow ? duration : 0.75,
-                      delay: shouldShow ? charDelay : idx * 0.014,
-                      ease,
-                    }}
+                    transition={{ duration, delay: charDelay, ease }}
                     style={getCharStyle(idx)}
                     className={`inline-block will-change-transform ${gradientCharClass}`}
                   >

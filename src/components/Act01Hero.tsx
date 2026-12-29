@@ -338,9 +338,9 @@ export function Act01Hero({
                         transition={
                           shouldAnimateEntrance
                             ? {
-                                duration: 1.05,
-                                delay: revealStarted ? 0.06 + idx * 0.026 : 0,
-                                ease: [0.16, 1, 0.3, 1],
+                                duration: 1.55,
+                                delay: revealStarted ? 0.08 + idx * 0.042 : 0,
+                                ease: [0.22, 1, 0.36, 1],
                               }
                             : { duration: 0 }
                         }
