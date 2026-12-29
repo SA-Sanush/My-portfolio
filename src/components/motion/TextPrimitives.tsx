@@ -86,9 +86,9 @@ interface GradientMetrics {
 }
 
 const TITLE_SCRUB_SPRING = {
-  stiffness: 60,
-  damping: 22,
-  mass: 0.9,
+  stiffness: 36,
+  damping: 20,
+  mass: 1.1,
 } as const;
 
 /**
@@ -102,8 +102,8 @@ export function MaskedDisplayReveal({
   trigger = "view",
   isVisible = true,
   delay = 0,
-  stagger = 0.04,
-  duration = 1.45,
+  stagger = 0.055,
+  duration = 1.9,
   settle = false,
   gradient,
   scrollContainerRef,
@@ -116,7 +116,7 @@ export function MaskedDisplayReveal({
   const { scrollYProgress } = useScroll({
     target: containerRef,
     ...(scrollContainerRef ? { container: scrollContainerRef } : {}),
-    offset: ["start 98%", "start 74%"],
+    offset: ["start 98%", "start 42%"],
   });
   const smoothProgress = useSpring(scrollYProgress, TITLE_SCRUB_SPRING);
 

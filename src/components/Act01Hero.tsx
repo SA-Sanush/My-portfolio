@@ -136,9 +136,9 @@ export function Act01Hero({
   });
 
   const smoothScroll = useSpring(scrollYProgress, {
-    stiffness: 110,
-    damping: 26,
-    mass: 0.8,
+    stiffness: 55,
+    damping: 22,
+    mass: 1.0,
   });
 
   // Headline (z-0): lifts smoothly behind portrait and clears cleanly before unpinning.
@@ -338,8 +338,8 @@ export function Act01Hero({
                         transition={
                           shouldAnimateEntrance
                             ? {
-                                duration: 1.55,
-                                delay: revealStarted ? 0.08 + idx * 0.042 : 0,
+                                duration: 2.0,
+                                delay: revealStarted ? 0.1 + idx * 0.055 : 0,
                                 ease: [0.22, 1, 0.36, 1],
                               }
                             : { duration: 0 }
