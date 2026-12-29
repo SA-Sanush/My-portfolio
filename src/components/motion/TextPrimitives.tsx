@@ -12,6 +12,7 @@ import {
 } from "react";
 import {
   motion,
+  useInView,
   useReducedMotion,
   useScroll,
   useSpring,
@@ -59,11 +60,20 @@ export function MaskedDisplayReveal({
   duration = 0.5,
   settle = false,
   gradient,
+  scrollContainerRef,
 }: MaskedDisplayRevealProps) {
   const prefersReducedMotion = Boolean(useReducedMotion());
   const containerRef = useRef<HTMLSpanElement | null>(null);
   const maskRefs = useRef<Array<HTMLSpanElement | null>>([]);
   const [gradientMetrics, setGradientMetrics] = useState<GradientMetrics | null>(null);
+
+  // Observe the unclipped outer containerRef (never the -108% translated child)
+  // so letters always trigger cleanly on desktop, mobile, and inside scrollable modals.
+  const isInView = useInView(containerRef, {
+    once: false,
+    amount: 0.05,
+    ...(scrollContainerRef ? { root: scrollContainerRef } : {}),
+  });
 
   const words = text.trim().split(/\s+/);
   const totalChars = words.reduce((sum, w) => sum + w.length, 0);
@@ -156,12 +166,13 @@ export function MaskedDisplayReveal({
   }
 
   let runningIndex = 0;
-  const shouldShow = trigger === "mount" ? true : isVisible;
+  const shouldShow =
+    trigger === "view" ? isInView : trigger === "mount" ? true : isVisible;
 
   return (
     <span
       ref={containerRef}
-      className={`${gradient ? "inline-block pb-[0.06em]" : ""} ${className}`}
+      className={`${gradient ? "inline-block pb-[0.06em]" : "inline-block"} ${className}`}
     >
       {words.map((word, wIdx) => {
         const wordStart = runningIndex;
@@ -179,28 +190,15 @@ export function MaskedDisplayReveal({
                   }}
                   className={`inline-block overflow-hidden align-top ${gradientMaskClass}`}
                 >
-                  {trigger === "view" ? (
-                    <motion.span
-                      initial={{ y: "-108%" }}
-                      whileInView={{ y: "0%" }}
-                      viewport={{ once: false, amount: "some" }}
-                      transition={{ duration, delay: charDelay, ease }}
-                      style={getCharStyle(idx)}
-                      className={`inline-block will-change-transform ${gradientCharClass}`}
-                    >
-                      {ch}
-                    </motion.span>
-                  ) : (
-                    <motion.span
-                      initial={{ y: "-108%" }}
-                      animate={shouldShow ? { y: "0%" } : { y: "-108%" }}
-                      transition={{ duration, delay: charDelay, ease }}
-                      style={getCharStyle(idx)}
-                      className={`inline-block will-change-transform ${gradientCharClass}`}
-                    >
-                      {ch}
-                    </motion.span>
-                  )}
+                  <motion.span
+                    initial={{ y: "-108%" }}
+                    animate={shouldShow ? { y: "0%" } : { y: "-108%" }}
+                    transition={{ duration, delay: charDelay, ease }}
+                    style={getCharStyle(idx)}
+                    className={`inline-block will-change-transform ${gradientCharClass}`}
+                  >
+                    {ch}
+                  </motion.span>
                 </span>
               );
             })}

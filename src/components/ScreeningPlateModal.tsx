@@ -94,7 +94,7 @@ export function ScreeningPlateModal({
               ? { duration: 0 }
               : { duration: 0.4, ease: APPLE_EASE }
           }
-          className="fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-[#F3F1EC] text-[#111110]"
+          className="fixed inset-0 z-50 overflow-x-hidden overflow-y-auto overscroll-contain bg-[#F3F1EC] text-[#111110]"
         >
           <div
             aria-hidden="true"
