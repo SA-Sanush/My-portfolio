@@ -263,7 +263,7 @@ export function ScreeningPlateModal({
               aria-label="Project Role"
               className="mt-8 grid grid-cols-1 items-start gap-[24px] md:mt-10 md:grid-cols-12 md:gap-[48px]"
             >
-              <div className="md:col-span-4">
+              <div className="md:col-span-6">
                 <EyebrowReveal delay={0.04}>
                   <span className="meta-label block tracking-[0.1em] text-[#9E4428]">
                     ROLE
@@ -279,7 +279,7 @@ export function ScreeningPlateModal({
                 </EditorialLineReveal>
               </div>
 
-              <div className="md:col-span-4">
+              <div className="md:col-span-6">
                 <EyebrowReveal delay={0.06}>
                   <span className="meta-label block tracking-[0.1em] text-[#9E4428]">
                     STACK
@@ -294,22 +294,6 @@ export function ScreeningPlateModal({
                       ? `${project.stack.slice(0, -1).join(", ")} and ${project.stack[project.stack.length - 1]}`
                       : project.stack[0]}
                   </p>
-                </EditorialLineReveal>
-              </div>
-
-              <div className="md:col-span-4">
-                <EyebrowReveal delay={0.08}>
-                  <span className="meta-label block tracking-[0.1em] text-[#9E4428]">
-                    CONTACT
-                  </span>
-                </EyebrowReveal>
-                <EditorialLineReveal delay={0.1}>
-                  <a
-                    href="mailto:sasanush86@gmail.com"
-                    className="m-0 mt-[8px] inline-block break-all font-sans text-link font-normal leading-[1.4] text-[#111110] underline decoration-[#111110] underline-offset-4 transition-colors duration-200 hover:text-[#9E4428]"
-                  >
-                    sasanush86@gmail.com
-                  </a>
                 </EditorialLineReveal>
               </div>
             </section>
