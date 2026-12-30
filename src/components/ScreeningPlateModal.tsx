@@ -197,7 +197,7 @@ export function ScreeningPlateModal({
                 </EyebrowReveal>
               </div>
 
-              <div className="flex min-w-0 flex-col gap-5 border-t border-current/15 pt-4 md:border-t-0 md:border-l md:pt-0 md:pl-6">
+              <div className="flex min-w-0 flex-col justify-between gap-6 md:items-end md:text-right">
                 <MagneticUnderlineLink
                   as="button"
                   ref={closeButtonRef}
@@ -206,19 +206,19 @@ export function ScreeningPlateModal({
                   onClick={onClose}
                   aria-label="Back to screening plates"
                   underlineColorClass="bg-[#111110]"
-                  className="hidden shrink-0 justify-self-start self-start font-sans text-link font-normal text-[#111110] transition-colors duration-200 hover:text-[#C85A32] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111110] md:inline-flex md:self-end md:justify-self-end"
+                  className="hidden shrink-0 self-start font-sans text-link font-normal text-[#111110] transition-colors duration-200 hover:text-[#C85A32] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111110] md:inline-flex md:self-end"
                 >
                   <span aria-hidden="true">←</span>
                   <span>Back to plates</span>
                 </MagneticUnderlineLink>
 
                 <div className="min-w-0">
-                  <span className="meta-label block tracking-[0.1em] text-[#9E4428]">
+                  <span className="meta-label block tracking-[0.12em] text-[#9E4428]">
                     OUTCOME
                   </span>
                   <p
                     data-testid="inspection-outcome-top"
-                    className="m-0 mt-1.5 max-w-[46ch] font-sans text-link font-normal leading-[1.45] text-[#111110]"
+                    className="m-0 mt-1.5 max-w-[36ch] font-sans text-link font-normal leading-[1.42] text-[#2B2926] md:ml-auto"
                   >
                     {project.outcome}
                   </p>
