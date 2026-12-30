@@ -84,12 +84,21 @@ class CanvasErrorBoundary extends Component<
   }
 }
 
+function detectLowEndDevice(): boolean {
+  if (typeof navigator === "undefined") return false;
+  const cores = navigator.hardwareConcurrency ?? 8;
+  const mem = (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8;
+  return cores <= 4 || mem <= 4;
+}
+
 interface StudioSceneProps {
   activeIndex: number;
   videoSrc: string;
   title: string;
   plate: string;
   prefersReducedMotion: boolean;
+  isVisible: boolean;
+  isLowEnd: boolean;
   pointerRef: React.MutableRefObject<{ x: number; y: number }>;
 }
 
@@ -473,6 +482,8 @@ function StudioScene({
   title,
   plate,
   prefersReducedMotion,
+  isVisible,
+  isLowEnd,
   pointerRef,
 }: StudioSceneProps) {
   const { camera, size } = useThree();
@@ -506,6 +517,8 @@ function StudioScene({
   const smoothPointerRef = useRef({ x: 0, y: 0 });
   const transitionElapsedRef = useRef(0);
   const switchBoostRef = useRef(0);
+  const lastVideoTimeRef = useRef(-1);
+  const lastTelemetryTimeRef = useRef(-1);
   const workstationRef = useRef<WorkstationState>({
     intakeRotors: [],
     exhaustRotors: [],
@@ -589,7 +602,8 @@ function StudioScene({
 
     videoEl.src = videoSrc;
     videoEl.load();
-    if (prefersReducedMotion) {
+    lastVideoTimeRef.current = -1;
+    if (prefersReducedMotion || !isVisible) {
       videoEl.pause();
     } else {
       const p = videoEl.play();
@@ -603,7 +617,19 @@ function StudioScene({
       videoEl.removeEventListener("loadeddata", markReady);
       videoEl.removeEventListener("canplay", markReady);
     };
-  }, [videoEl, videoSrc, prefersReducedMotion]);
+  }, [videoEl, videoSrc, prefersReducedMotion, isVisible]);
+
+  // Pause/resume HTMLVideoElement decoding automatically when stage scrolls offscreen
+  useEffect(() => {
+    if (prefersReducedMotion || !isVisible) {
+      videoEl.pause();
+      return;
+    }
+    const p = videoEl.play();
+    if (p && typeof p.catch === "function") {
+      p.catch(() => {});
+    }
+  }, [videoEl, isVisible, prefersReducedMotion]);
 
   useEffect(() => {
     return () => {
@@ -656,8 +682,13 @@ function StudioScene({
   }, [screenMaterial, videoReady, videoTexture, placeholderTexture]);
 
   useFrame(({ clock }, delta) => {
+    // Only upload video texture to GPU when video decoder actually advances a frame
     if (videoReady && videoEl.readyState >= 2) {
-      videoTexture.needsUpdate = true;
+      const currentVideoTime = videoEl.currentTime;
+      if (currentVideoTime !== lastVideoTimeRef.current) {
+        lastVideoTimeRef.current = currentVideoTime;
+        videoTexture.needsUpdate = true;
+      }
     }
 
     if (prefersReducedMotion) {
@@ -696,11 +727,15 @@ function StudioScene({
     }
 
     const elapsedSec = clock.elapsedTime;
-    const tempWave = Math.sin(elapsedSec * 0.9) * 1.4;
-    const loadWave = Math.sin(elapsedSec * 1.7) * 4;
-    const liveTemp = 42 + tempWave + boostRatio * 12;
-    const liveLoad = 18 + loadWave + boostRatio * 58;
-    workstationRef.current.updateTelemetry?.(liveTemp, liveLoad);
+    // Throttle procedural telemetry canvas updates to ~4Hz instead of 60Hz
+    if (elapsedSec - lastTelemetryTimeRef.current >= 0.25) {
+      lastTelemetryTimeRef.current = elapsedSec;
+      const tempWave = Math.sin(elapsedSec * 0.9) * 1.4;
+      const loadWave = Math.sin(elapsedSec * 1.7) * 4;
+      const liveTemp = 42 + tempWave + boostRatio * 12;
+      const liveLoad = 18 + loadWave + boostRatio * 58;
+      workstationRef.current.updateTelemetry?.(liveTemp, liveLoad);
+    }
 
     if (workstationRef.current.driveLedMaterial) {
       const flicker =
@@ -786,7 +821,7 @@ function StudioScene({
 
   return (
     <Suspense fallback={null}>
-      <Environment frames={1} resolution={256}>
+      <Environment frames={1} resolution={isLowEnd ? 128 : 256}>
         <Lightformer
           form="rect"
           intensity={1.6}
@@ -845,6 +880,23 @@ export function StudioMonitorStage({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const pointerRef = useRef({ x: 0, y: 0 });
   const [webglReady, setWebglReady] = useState(true);
+  const [inView, setInView] = useState(true);
+  const isLowEnd = useMemo(() => detectLowEndDevice(), []);
+
+  // Pause WebGL render loop & video decoding when the 3D studio is scrolled well offscreen
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry) setInView(entry.isIntersecting);
+      },
+      { rootMargin: "200px 0px", threshold: 0 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const fallbackStage = (
     <ScreeningMonitor
@@ -880,7 +932,8 @@ export function StudioMonitorStage({
       {webglReady ? (
         <CanvasErrorBoundary fallback={fallbackStage}>
           <Canvas
-            dpr={[1, 1.25]}
+            frameloop={inView ? "always" : "never"}
+            dpr={isLowEnd ? 1 : [1, 1.25]}
             camera={{
               fov: 42,
               near: 0.1,
@@ -892,12 +945,24 @@ export function StudioMonitorStage({
               ],
             }}
             gl={{
-              antialias: true,
+              antialias: !isLowEnd,
+              powerPreference: "default",
               toneMapping: THREE.ACESFilmicToneMapping,
               toneMappingExposure: 0.88,
             }}
             onCreated={({ gl }) => {
-              if (!gl.getContext()) setWebglReady(false);
+              if (!gl.getContext()) {
+                setWebglReady(false);
+                return;
+              }
+              gl.domElement.addEventListener(
+                "webglcontextlost",
+                (event) => {
+                  event.preventDefault();
+                  setWebglReady(false);
+                },
+                { once: true },
+              );
             }}
             className="block h-full w-full"
           >
@@ -923,6 +988,8 @@ export function StudioMonitorStage({
               title={title}
               plate={plate}
               prefersReducedMotion={prefersReducedMotion}
+              isVisible={inView}
+              isLowEnd={isLowEnd}
               pointerRef={pointerRef}
             />
           </Canvas>

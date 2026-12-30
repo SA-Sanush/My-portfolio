@@ -85,7 +85,7 @@ export function ScreeningPlateModal({
             },
           }}
           transition={{ duration: prefersReducedMotion ? 0 : 0.86, ease: [0.32, 0, 0.18, 1] }}
-          className="fixed inset-0 z-50 bg-[#181715]/50 backdrop-blur-[6px]"
+          className="fixed inset-0 z-50 bg-[#181715]/50 backdrop-blur-[4px] will-change-[opacity]"
         >
           <motion.div
             ref={modalScrollRef}
@@ -119,7 +119,7 @@ export function ScreeningPlateModal({
                 ? { duration: 0 }
                 : { duration: 1.82, ease: [0.32, 0, 0.18, 1] }
             }
-            className="fixed inset-0 overflow-x-hidden overflow-y-auto overscroll-contain bg-[#F3F1EC] text-[#111110]"
+            className="fixed inset-0 overflow-x-hidden overflow-y-auto overscroll-contain bg-[#F3F1EC] text-[#111110] will-change-[clip-path,opacity]"
           >
             {/* Subtle architectural terracotta leading edge rule during reveal */}
             {!prefersReducedMotion && (

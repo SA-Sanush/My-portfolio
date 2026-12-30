@@ -15,7 +15,7 @@ interface LoadingScreenProps {
 const VESSEL_SIZE = 220;
 const VESSEL_CENTER = 110;
 const VESSEL_RADIUS = 110;
-const WAVE_SEGMENTS = 36;
+const WAVE_SEGMENTS = 20;
 const SEALED_WAVE_PATH = "M 0 -3 L 220 -3 L 220 226 L 0 226 Z";
 const EMPTY_WAVE_PATH = "M 0 222 L 220 222 L 220 226 L 0 226 Z";
 const EXIT_EASE = [0.12, 1, 0.2, 1] as const;
