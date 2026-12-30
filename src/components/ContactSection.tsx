@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState, type RefObject } from "react"
 import { motion, useReducedMotion } from "framer-motion";
 import {
   EditorialLineReveal,
-  EyebrowReveal,
   MagneticUnderlineLink,
 } from "./motion/TextPrimitives";
 import { PosterMasthead } from "./PosterMasthead";
@@ -111,17 +110,6 @@ export function ContactSection({
               Based in Kerala, open to remote and product engineering roles.
             </p>
           </EditorialLineReveal>
-
-          <EyebrowReveal delay={0.14}>
-            <a
-              href={`mailto:${EMAIL_ADDRESS}`}
-              className={`meta-label mt-8 inline-block tracking-[0.1em] ${
-                isDarkSurface ? "text-[#EA7B52]" : "text-[#9E4428]"
-              } hover:underline`}
-            >
-              {EMAIL_ADDRESS}
-            </a>
-          </EyebrowReveal>
         </div>
 
         {/* Right Anchor: Symmetrical Email Copy & Profile Links */}
