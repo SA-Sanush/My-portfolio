@@ -197,7 +197,7 @@ export function ScreeningPlateModal({
                 </EyebrowReveal>
               </div>
 
-              <div className="flex min-w-0 flex-col justify-between gap-6 md:items-end md:text-right">
+              <div className="flex min-w-0 flex-col justify-between gap-6">
                 <MagneticUnderlineLink
                   as="button"
                   ref={closeButtonRef}
@@ -212,13 +212,13 @@ export function ScreeningPlateModal({
                   <span>Back to plates</span>
                 </MagneticUnderlineLink>
 
-                <div className="min-w-0">
+                <div className="min-w-0 md:my-auto md:self-center md:text-center">
                   <span className="meta-label block tracking-[0.12em] text-[#9E4428]">
                     OUTCOME
                   </span>
                   <p
                     data-testid="inspection-outcome-top"
-                    className="m-0 mt-1.5 max-w-[36ch] font-sans text-link font-normal leading-[1.42] text-[#2B2926] md:ml-auto"
+                    className="m-0 mt-1.5 max-w-[36ch] font-sans text-link font-normal leading-[1.42] text-[#2B2926] md:mx-auto"
                   >
                     {project.outcome}
                   </p>
