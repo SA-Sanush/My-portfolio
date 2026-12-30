@@ -129,20 +129,6 @@
     overflow: clip;
     overscroll-behavior: none;
   }
-
-  /* Hide visible scrollbars across browsers while keeping scrolling functional */
-  html,
-  body,
-  * {
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-  }
-
-  *::-webkit-scrollbar {
-    display: none;
-    width: 0;
-    height: 0;
-  }
 }
 
 @layer components {
@@ -190,4 +176,21 @@
   background-size: 128px 128px;
   opacity: 0.02;
   contain: strict;
+}
+
+/* Unlayered global scrollbar hiding so root & modal scrollbars stay hidden in all browsers */
+:root,
+html,
+body,
+* {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
 }
