@@ -79,12 +79,12 @@ export function ScreeningPlateModal({
           exit={{
             opacity: 0,
             transition: {
-              duration: prefersReducedMotion ? 0 : 1.25,
-              delay: prefersReducedMotion ? 0 : 0.5,
+              duration: prefersReducedMotion ? 0 : 1.1,
+              delay: prefersReducedMotion ? 0 : 0.45,
               ease: [0.32, 0, 0.18, 1],
             },
           }}
-          transition={{ duration: prefersReducedMotion ? 0 : 1.1, ease: [0.32, 0, 0.18, 1] }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.98, ease: [0.32, 0, 0.18, 1] }}
           className="fixed inset-0 z-50 bg-[#181715]/50 backdrop-blur-[6px]"
         >
           <motion.div
@@ -109,15 +109,15 @@ export function ScreeningPlateModal({
                 : "inset(100% 0% 0% 0%)",
               opacity: prefersReducedMotion ? 0 : 0.98,
               transition: {
-                duration: prefersReducedMotion ? 0 : 1.8,
-                delay: prefersReducedMotion ? 0 : 0.3,
+                duration: prefersReducedMotion ? 0 : 1.6,
+                delay: prefersReducedMotion ? 0 : 0.26,
                 ease: [0.32, 0, 0.18, 1],
               },
             }}
             transition={
               prefersReducedMotion
                 ? { duration: 0 }
-                : { duration: 2.3, ease: [0.32, 0, 0.18, 1] }
+                : { duration: 2.05, ease: [0.32, 0, 0.18, 1] }
             }
             className="fixed inset-0 overflow-x-hidden overflow-y-auto overscroll-contain bg-[#F3F1EC] text-[#111110]"
           >
@@ -128,7 +128,7 @@ export function ScreeningPlateModal({
                 initial={{ scaleX: 0, opacity: 1 }}
                 animate={{ scaleX: 1, opacity: [1, 1, 0] }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 2.4, ease: [0.32, 0, 0.18, 1] }}
+                transition={{ duration: 2.15, ease: [0.32, 0, 0.18, 1] }}
                 className="pointer-events-none sticky top-0 z-20 h-[2px] w-full origin-left bg-[#9E4428]"
               />
             )}
@@ -144,12 +144,12 @@ export function ScreeningPlateModal({
               exit={{
                 opacity: 0,
                 y: prefersReducedMotion ? 0 : 16,
-                transition: { duration: prefersReducedMotion ? 0 : 0.6, ease: [0.32, 0, 0.18, 1] },
+                transition: { duration: prefersReducedMotion ? 0 : 0.54, ease: [0.32, 0, 0.18, 1] },
               }}
               transition={
                 prefersReducedMotion
                   ? { duration: 0 }
-                  : { duration: 1.75, delay: 0.65, ease: [0.32, 0, 0.18, 1] }
+                  : { duration: 1.55, delay: 0.58, ease: [0.32, 0, 0.18, 1] }
               }
               className="relative z-10 mx-auto w-full max-w-[1920px] px-6 pt-6 pb-16 md:px-12 md:pt-8 md:pb-24 lg:px-16"
             >
