@@ -64,53 +64,50 @@ export function ExitConfirmModal({
           exit={{ opacity: 0, transition: { duration: prefersReducedMotion ? 0 : 0.16 } }}
           transition={{ duration: prefersReducedMotion ? 0 : 0.2, ease: APPLE_EASE }}
           onClick={onCancel}
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-[#181715]/55 px-6 backdrop-blur-[2px]"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-[#181715]/60 px-6"
         >
           <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={
               prefersReducedMotion
                 ? { opacity: 0 }
-                : { opacity: 0, y: 8, transition: { duration: 0.15 } }
+                : { opacity: 0, y: 6, transition: { duration: 0.14 } }
             }
-            transition={{ duration: prefersReducedMotion ? 0 : 0.22, ease: APPLE_EASE }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.2, ease: APPLE_EASE }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[460px] border border-[#D8D5CE] bg-[#F3F1EC] p-6 text-[#111110] md:p-8"
+            className="w-full max-w-[420px] border border-[#D8D5CE] bg-[#F3F1EC] p-6 text-[#111110] md:p-8"
           >
-            <p className="m-0 font-meta text-meta font-medium uppercase tracking-[0.12em] text-[#9E4428]">
-              LEAVING SITE
-            </p>
             <h2
               id="exit-confirm-title"
-              className="m-0 mt-2 font-masthead text-[clamp(28px,4vw,40px)] font-extrabold uppercase leading-[1.06] tracking-[-0.015em] text-[#111110]"
+              className="m-0 font-masthead text-[clamp(28px,4vw,38px)] font-extrabold uppercase leading-[1.06] tracking-[-0.015em] text-[#111110]"
             >
-              Leaving this portfolio
+              Leaving this site
             </h2>
             <p className="m-0 mt-3 font-sans text-link font-normal leading-[1.45] text-[#4A4844]">
-              You are about to visit <strong className="font-medium text-[#111110]">{hostname}</strong> in a new tab.
+              Opens <span className="font-medium text-[#111110]">{hostname}</span> in a new tab.
             </p>
-            <p className="m-0 mt-2 break-all font-sans text-meta text-[#65625D]">
+            <p className="m-0 mt-1.5 break-all font-sans text-meta text-[#65625D]">
               {url}
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center justify-end gap-6">
+            <div className="mt-7 flex items-center gap-6">
+              <button
+                type="button"
+                data-testid="exit-confirm-continue"
+                onClick={onConfirm}
+                className="min-h-[44px] cursor-pointer whitespace-nowrap bg-[#111110] px-5 font-sans text-meta font-medium uppercase tracking-[0.08em] text-[#F3F1EC] transition-colors duration-200 hover:bg-[#9E4428] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111110]"
+              >
+                Open {hostname}
+              </button>
               <button
                 ref={stayButtonRef}
                 type="button"
                 data-testid="exit-confirm-cancel"
                 onClick={onCancel}
-                className="min-h-[44px] cursor-pointer whitespace-nowrap bg-transparent p-0 font-sans text-link font-normal text-[#4A4844] transition-colors duration-200 hover:text-[#111110] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111110]"
+                className="min-h-[44px] cursor-pointer whitespace-nowrap bg-transparent p-0 font-sans text-meta font-medium uppercase tracking-[0.08em] text-[#4A4844] transition-colors duration-200 hover:text-[#111110] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111110]"
               >
-                Stay here
-              </button>
-              <button
-                type="button"
-                data-testid="exit-confirm-continue"
-                onClick={onConfirm}
-                className="min-h-[44px] cursor-pointer whitespace-nowrap border-b border-[#111110] bg-transparent pb-[2px] font-sans text-link font-medium text-[#111110] transition-colors duration-200 hover:border-[#9E4428] hover:text-[#9E4428] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111110]"
-              >
-                Continue to {hostname} →
+                Cancel
               </button>
             </div>
           </motion.div>
