@@ -55,7 +55,7 @@ export const SCREENING_PROJECTS: readonly ScreeningProject[] = [
       "Used React, Three.js, Framer Motion, GSAP, and Tailwind CSS with responsive media staging for desktop and mobile screens.",
     stack: ["React", "Three.js", "Framer Motion", "GSAP", "Tailwind CSS"],
     outcome:
-      "Live company portfolio presenting multi-industry client work in the browser.",
+      "Shipped as theblyve's live React and Three.js portfolio.",
     resultStatus:
       "Shipped and used as theblyve's main web showcase for prospective clients.",
     caption:
@@ -95,7 +95,7 @@ export const SCREENING_PROJECTS: readonly ScreeningProject[] = [
       "Tailwind CSS",
     ],
     outcome:
-      "Working MCA mini project combining Python mood analysis with a React and Three.js web interface.",
+      "Completed MCA mini project with Python ML analysis and Three.js visuals.",
     resultStatus:
       "Completed five-stage flow: Overview, Baseline, Resonance, Harmonics, and Sanctuary.",
     caption:
@@ -125,7 +125,7 @@ export const SCREENING_PROJECTS: readonly ScreeningProject[] = [
       "Built a modular React and Next.js site with service filters, Book a Call and Get a Quote actions, and a guided project inquiry form.",
     stack: ["React", "Next.js", "Tailwind CSS", "TypeScript"],
     outcome:
-      "Live service and inquiry site for theblyve.com.",
+      "Live on theblyve.com with service filters, process view, and inquiry form.",
     resultStatus:
       "Deployed with discipline filters, a 6-D delivery breakdown, partner showcase, and direct inquiry form.",
     caption:
@@ -155,7 +155,7 @@ export const SCREENING_PROJECTS: readonly ScreeningProject[] = [
       "Built a Flask web application with HTML, CSS, and JavaScript interfaces for uploading resumes, computing criteria scores and skill matches, saving user scan history, and exporting reports as PDF.",
     stack: ["Python", "Flask", "HTML", "CSS", "JavaScript"],
     outcome:
-      "Working Flask web app for resume scoring, skill matching, scan history, and PDF export.",
+      "Built Flask app with resume scoring, role matching, and PDF export.",
     resultStatus:
       "Delivered as team lead during the ICT Academy of Kerala internship.",
     caption:
