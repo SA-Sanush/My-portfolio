@@ -7,6 +7,7 @@ import { Act01Hero } from "./components/Act01Hero";
 import { Act02ScreeningRoom } from "./components/Act02ScreeningRoom";
 import { Act03About } from "./components/Act03About";
 import { ContactSection } from "./components/ContactSection";
+import { ExitConfirmModal } from "./components/ExitConfirmModal";
 import {
   usePreloadProgress,
   type PreloadFrameCallback,
@@ -79,6 +80,57 @@ export function App() {
   const [handoffFromCurtain, setHandoffFromCurtain] = useState<boolean>(
     initialShouldPlay,
   );
+  const [pendingExitUrl, setPendingExitUrl] = useState<string | null>(null);
+  const lastExitTriggerRef = useRef<HTMLAnchorElement | null>(null);
+
+  // Intercept clicks on external http(s) links to show a leave-site confirmation dialog.
+  useEffect(() => {
+    const handleDocumentClick = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const anchor = target.closest("a[href]");
+      if (!(anchor instanceof HTMLAnchorElement)) return;
+      const rawHref = anchor.getAttribute("href");
+      if (!rawHref || rawHref.startsWith("#") || rawHref.startsWith("mailto:") || rawHref.startsWith("tel:")) {
+        return;
+      }
+      try {
+        const parsed = new URL(anchor.href, window.location.href);
+        if (
+          (parsed.protocol === "http:" || parsed.protocol === "https:") &&
+          parsed.origin !== window.location.origin
+        ) {
+          event.preventDefault();
+          lastExitTriggerRef.current = anchor;
+          setPendingExitUrl(parsed.href);
+        }
+      } catch {
+        // Ignore malformed URLs.
+      }
+    };
+
+    document.addEventListener("click", handleDocumentClick);
+    return () => {
+      document.removeEventListener("click", handleDocumentClick);
+    };
+  }, []);
+
+  const handleCancelExit = useCallback(() => {
+    setPendingExitUrl(null);
+    window.requestAnimationFrame(() => {
+      lastExitTriggerRef.current?.focus();
+    });
+  }, []);
+
+  const handleConfirmExit = useCallback(() => {
+    const url = pendingExitUrl;
+    setPendingExitUrl(null);
+    if (url) {
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+  }, [pendingExitUrl]);
 
   const lenisRef = useRef<Lenis | null>(null);
   const completedRef = useRef<boolean>(false);
@@ -316,6 +368,12 @@ export function App() {
           <Act03About />
           <ContactSection id="contact" />
         </main>
+
+        <ExitConfirmModal
+          url={pendingExitUrl}
+          onCancel={handleCancelExit}
+          onConfirm={handleConfirmExit}
+        />
       </div>
     </MotionConfig>
   );
