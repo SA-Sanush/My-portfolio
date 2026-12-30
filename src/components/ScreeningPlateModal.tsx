@@ -153,18 +153,33 @@ export function ScreeningPlateModal({
               }
               className="relative z-10 mx-auto w-full max-w-[1920px] px-6 pt-6 pb-16 md:px-12 md:pt-8 md:pb-24 lg:px-16"
             >
-            {/* 1. Top Title / Brand Header */}
-            <header className="flex flex-col gap-[16px] md:flex-row md:items-start md:justify-between">
-              <div>
-                {project.provenance && (
-                  <p className="m-0 mb-2 font-meta text-meta font-medium uppercase tracking-[0.12em] text-[#9E4428]">
-                    {project.provenance}, {project.year}
-                  </p>
-                )}
+            {/* 1. Top Two-Column Title / Brand Header */}
+            <header className="grid grid-cols-1 items-start gap-x-10 gap-y-6 md:grid-cols-[minmax(0,1.45fr)_minmax(240px,0.75fr)]">
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 md:block">
+                  {project.provenance && (
+                    <p className="m-0 font-meta text-meta font-medium uppercase tracking-[0.12em] text-[#9E4428] md:mb-2">
+                      {project.provenance}, {project.year}
+                    </p>
+                  )}
+                  <MagneticUnderlineLink
+                    as="button"
+                    type="button"
+                    data-testid="screening-modal-close-mobile"
+                    onClick={onClose}
+                    aria-label="Back to screening plates"
+                    underlineColorClass="bg-[#111110]"
+                    className="shrink-0 font-sans text-link font-normal text-[#111110] transition-colors duration-200 hover:text-[#C85A32] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111110] md:hidden"
+                  >
+                    <span aria-hidden="true">←</span>
+                    <span>Back to plates</span>
+                  </MagneticUnderlineLink>
+                </div>
+
                 <h2
                   id="screening-modal-title"
                   data-testid="inspection-project-title"
-                  className="m-0 mb-2 pb-1 font-masthead text-h2 font-extrabold leading-[1.08] tracking-[-0.02em] text-[#111110]"
+                  className="m-0 mt-2 mb-2 pb-1 font-masthead text-h2 font-extrabold leading-[1.08] tracking-[-0.02em] text-[#111110] md:mt-0"
                 >
                   <MaskedDisplayReveal text={project.title} trigger="mount" settle />
                 </h2>
@@ -182,45 +197,46 @@ export function ScreeningPlateModal({
                 </EyebrowReveal>
               </div>
 
-              <MagneticUnderlineLink
-                as="button"
-                ref={closeButtonRef}
-                type="button"
-                data-testid="screening-modal-close"
-                onClick={onClose}
-                aria-label="Back to screening plates"
-                underlineColorClass="bg-[#111110]"
-                className="shrink-0 self-start font-sans text-link font-normal text-[#111110] transition-colors duration-200 hover:text-[#C85A32] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111110]"
-              >
-                <span aria-hidden="true">←</span>
-                <span>Back to plates</span>
-              </MagneticUnderlineLink>
-            </header>
-
-            {/* Outcome Summary First (Fix 07) & Optional Constraint Slot (Fix 09) */}
-            <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-12 md:gap-8">
-              <div className={project.constraint ? "md:col-span-7" : "md:col-span-12"}>
-                <span className="meta-label block tracking-[0.1em] text-[#9E4428]">
-                  OUTCOME
-                </span>
-                <p
-                  data-testid="inspection-outcome-top"
-                  className="m-0 mt-1 max-w-[60ch] font-sans text-link font-normal leading-[1.4] text-[#111110]"
+              <div className="flex min-w-0 flex-col gap-5 border-t border-current/15 pt-4 md:border-t-0 md:border-l md:pt-0 md:pl-6">
+                <MagneticUnderlineLink
+                  as="button"
+                  ref={closeButtonRef}
+                  type="button"
+                  data-testid="screening-modal-close"
+                  onClick={onClose}
+                  aria-label="Back to screening plates"
+                  underlineColorClass="bg-[#111110]"
+                  className="hidden shrink-0 justify-self-start self-start font-sans text-link font-normal text-[#111110] transition-colors duration-200 hover:text-[#C85A32] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111110] md:inline-flex md:self-end md:justify-self-end"
                 >
-                  {project.outcome}
-                </p>
-              </div>
-              {project.constraint && (
-                <div className="md:col-span-5">
+                  <span aria-hidden="true">←</span>
+                  <span>Back to plates</span>
+                </MagneticUnderlineLink>
+
+                <div className="min-w-0">
                   <span className="meta-label block tracking-[0.1em] text-[#9E4428]">
-                    CONSTRAINT
+                    OUTCOME
                   </span>
-                  <p className="m-0 mt-1 max-w-[46ch] font-sans text-link font-normal leading-[1.4] text-[#4A4844]">
-                    {project.constraint}
+                  <p
+                    data-testid="inspection-outcome-top"
+                    className="m-0 mt-1.5 max-w-[46ch] font-sans text-link font-normal leading-[1.45] text-[#111110]"
+                  >
+                    {project.outcome}
                   </p>
                 </div>
-              )}
-            </div>
+              </div>
+            </header>
+
+            {/* Optional Constraint Slot (Fix 09) */}
+            {project.constraint && (
+              <div className="mt-6">
+                <span className="meta-label block tracking-[0.1em] text-[#9E4428]">
+                  CONSTRAINT
+                </span>
+                <p className="m-0 mt-1 max-w-[60ch] font-sans text-link font-normal leading-[1.4] text-[#4A4844]">
+                  {project.constraint}
+                </p>
+              </div>
+            )}
 
             {/* 2. Flat, Legible Project Video / Media Reel + Functional Caption (Fix 04 & Fix 16) */}
             <figure
