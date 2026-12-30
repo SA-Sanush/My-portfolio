@@ -213,12 +213,12 @@ export function ScreeningPlateModal({
                 </MagneticUnderlineLink>
 
                 <div className="min-w-0 md:my-auto md:self-center md:text-center">
-                  <span className="meta-label block tracking-[0.12em] text-[#9E4428]">
+                  <span className="block font-meta text-[clamp(22px,2vw,30px)] font-semibold uppercase leading-[1.1] tracking-[0.12em] text-[#9E4428]">
                     OUTCOME
                   </span>
                   <p
                     data-testid="inspection-outcome-top"
-                    className="m-0 mt-1.5 max-w-[36ch] font-sans text-link font-normal leading-[1.42] text-[#2B2926] md:mx-auto"
+                    className="m-0 mt-2 max-w-[36ch] font-sans text-link font-normal leading-[1.42] text-[#2B2926] md:mx-auto"
                   >
                     {project.outcome}
                   </p>
