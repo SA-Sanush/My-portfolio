@@ -311,30 +311,47 @@ export function Act01Hero({
             className="block w-full"
           >
             <span className="block py-[4px]">
-              <motion.span
+              <span
                 data-testid="hero-masthead-text"
-                initial={shouldAnimateEntrance ? { opacity: 0, y: 10 } : false}
-                animate={
-                  !shouldAnimateEntrance || revealStarted
-                    ? { opacity: 1, y: 0 }
-                    : { opacity: 0, y: 10 }
-                }
-                transition={
-                  shouldAnimateEntrance
-                    ? {
-                        duration: 0.25,
-                        delay: 0,
-                        ease: APPLE_SETTLE,
-                      }
-                    : { duration: 0 }
-                }
                 style={
                   fittedFontPx !== null ? { fontSize: `${fittedFontPx}px` } : undefined
                 }
-                className="inline-block whitespace-nowrap text-left text-[min(var(--text-h1),calc((100vw-48px)*0.165))] leading-[1.02] tracking-[-0.02em] will-change-[opacity,transform] md:text-[min(var(--text-h1),calc((100vw-96px)*0.165))]"
+                className="inline-block whitespace-nowrap text-left text-[min(var(--text-h1),calc((100vw-48px)*0.165))] leading-[1.02] tracking-[-0.02em] md:text-[min(var(--text-h1),calc((100vw-96px)*0.165))]"
               >
-                DESIGN ENGINEER
-              </motion.span>
+                {Array.from("DESIGN ENGINEER").map((ch, idx) =>
+                  ch === " " ? (
+                    <span key={`space-${idx}`}>{"\u00A0"}</span>
+                  ) : (
+                    <span
+                      key={`${ch}-${idx}`}
+                      className="inline-block overflow-hidden py-[0.03em] align-top"
+                    >
+                      <motion.span
+                        initial={
+                          shouldAnimateEntrance ? { y: "-108%" } : false
+                        }
+                        animate={
+                          !shouldAnimateEntrance || revealStarted
+                            ? { y: "0%" }
+                            : { y: "-108%" }
+                        }
+                        transition={
+                          shouldAnimateEntrance
+                            ? {
+                                duration: 2.0,
+                                delay: revealStarted ? 0.1 + idx * 0.055 : 0,
+                                ease: [0.22, 1, 0.36, 1],
+                              }
+                            : { duration: 0 }
+                        }
+                        className="inline-block will-change-transform"
+                      >
+                        {ch}
+                      </motion.span>
+                    </span>
+                  ),
+                )}
+              </span>
             </span>
           </motion.span>
         </h1>
