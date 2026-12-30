@@ -254,8 +254,8 @@ export function Act01Hero({
       : { opacity: 1, y: 0 },
     transition: shouldAnimateEntrance
       ? {
-          duration: 0.7,
-          delay: revealStarted ? 0.3 : 0,
+          duration: 0.65,
+          delay: revealStarted ? 3.8 : 0,
           ease: [0.16, 1, 0.3, 1] as const,
         }
       : { duration: 0 },
@@ -338,8 +338,8 @@ export function Act01Hero({
                         transition={
                           shouldAnimateEntrance
                             ? {
-                                duration: 2.0,
-                                delay: revealStarted ? 0.1 + idx * 0.055 : 0,
+                                duration: 0.95,
+                                delay: revealStarted ? 0.05 + idx * 0.045 : 0,
                                 ease: [0.22, 1, 0.36, 1],
                               }
                             : { duration: 0 }
@@ -381,8 +381,8 @@ export function Act01Hero({
                 transition={
                   shouldAnimateEntrance
                     ? {
-                        duration: 0.75,
-                        delay: revealStarted ? 0.18 : 0,
+                        duration: 0.65,
+                        delay: revealStarted ? 3.68 : 0,
                         ease: APPLE_SETTLE,
                       }
                     : { duration: 0 }
@@ -416,8 +416,8 @@ export function Act01Hero({
                 transition={
                   shouldAnimateEntrance
                     ? {
-                        duration: 0.72,
-                        delay: revealStarted ? 0.22 : 0,
+                        duration: 0.65,
+                        delay: revealStarted ? 3.72 : 0,
                         ease: APPLE_SETTLE,
                       }
                     : { duration: 0 }
@@ -447,8 +447,8 @@ export function Act01Hero({
                   transition={
                     shouldAnimateEntrance
                       ? {
-                          duration: 0.68,
-                          delay: revealStarted ? 0.28 : 0,
+                          duration: 0.65,
+                          delay: revealStarted ? 3.76 : 0,
                           ease: APPLE_SETTLE,
                         }
                       : { duration: 0 }
@@ -560,7 +560,7 @@ export function Act01Hero({
               shouldAnimateEntrance
                 ? {
                     duration: 0.85,
-                    delay: revealStarted ? 0.12 : 0,
+                    delay: revealStarted ? 2.68 : 0,
                     ease: APPLE_SETTLE,
                   }
                 : { duration: 0 }

@@ -47,8 +47,8 @@ export function HeroBackdropVector({
         transition={
           shouldAnimateEntrance
             ? {
-                duration: 0.85,
-                delay: revealStarted ? 0.1 : 0,
+                duration: 0.75,
+                delay: revealStarted ? 1.78 : 0,
                 ease: SCULPTURAL_EASE,
               }
             : { duration: 0 }

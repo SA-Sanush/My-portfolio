@@ -220,7 +220,7 @@ export function Header({
         : { opacity: 0, y: -14 }
       : { opacity: 1, y: 0 },
     transition: shouldAnimateEntrance
-      ? { duration: 0.65, delay: revealStarted ? 0.28 : 0, ease: APPLE_SETTLE }
+      ? { duration: 0.65, delay: revealStarted ? 4.6 : 0, ease: APPLE_SETTLE }
       : { duration: 0 },
   } as const;
 
@@ -466,8 +466,8 @@ export function Header({
                     : { opacity: 1, y: 0 }
                 }
                 transition={{
-                  duration: shouldAnimateEntrance ? 0.75 : 0,
-                  delay: shouldAnimateEntrance && revealStarted ? 1.12 : 0,
+                  duration: shouldAnimateEntrance ? 0.65 : 0,
+                  delay: shouldAnimateEntrance && revealStarted ? 4.6 : 0,
                   ease: APPLE_SETTLE,
                 }}
                 onAnimationComplete={() => {
@@ -518,8 +518,8 @@ export function Header({
                 transition={
                   shouldAnimateEntrance
                     ? {
-                        duration: 0.7,
-                        delay: revealStarted ? 1.18 + idx * 0.05 : 0,
+                        duration: 0.65,
+                        delay: revealStarted ? 4.64 + idx * 0.04 : 0,
                         ease: APPLE_SETTLE,
                       }
                     : { duration: 0 }
