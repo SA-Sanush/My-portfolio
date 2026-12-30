@@ -1,5 +1,4 @@
 import { motion, useReducedMotion } from "framer-motion";
-import { APPLE_EASE } from "../lib/motion";
 import { EditorialLineReveal, ScrollKineticLine } from "./motion/TextPrimitives";
 import { PosterMasthead } from "./PosterMasthead";
 
@@ -45,7 +44,7 @@ export function Act03About() {
           transition={
             prefersReducedMotion
               ? { duration: 0 }
-              : { duration: 0.85, ease: APPLE_EASE }
+              : { duration: 1.45, ease: [0.22, 1, 0.36, 1] }
           }
         >
           {/* Full-Width Poster Display Masthead */}

@@ -1,7 +1,6 @@
 import { useEffect, useRef } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import type { ScreeningProject } from "../data/screeningProjects";
-import { APPLE_EASE } from "../lib/motion";
 import { ArchitecturalPlateArtwork } from "./ArchitecturalPlateArtwork";
 import { ContactSection } from "./ContactSection";
 import {
@@ -83,16 +82,17 @@ export function ScreeningPlateModal({
           data-lenis-prevent=""
           data-lenis-prevent-wheel=""
           data-lenis-prevent-touch=""
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{
             opacity: 0,
-            transition: { duration: prefersReducedMotion ? 0 : 0.22, ease: APPLE_EASE },
+            y: prefersReducedMotion ? 0 : 12,
+            transition: { duration: prefersReducedMotion ? 0 : 0.65, ease: [0.22, 1, 0.36, 1] },
           }}
           transition={
             prefersReducedMotion
               ? { duration: 0 }
-              : { duration: 0.4, ease: APPLE_EASE }
+              : { duration: 1.0, ease: [0.22, 1, 0.36, 1] }
           }
           className="fixed inset-0 z-50 overflow-x-hidden overflow-y-auto overscroll-contain bg-[#F3F1EC] text-[#111110]"
         >

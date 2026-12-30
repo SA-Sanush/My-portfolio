@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Lenis from "lenis";
-import { LayoutGroup, MotionConfig, useReducedMotion } from "framer-motion";
+import { AnimatePresence, LayoutGroup, MotionConfig, motion, useReducedMotion } from "framer-motion";
 import { LoadingScreen, type IntroPhase } from "./components/LoadingScreen";
 import { Header } from "./components/Header";
 import { Act01Hero } from "./components/Act01Hero";
@@ -80,6 +80,7 @@ export function App() {
   const [handoffFromCurtain, setHandoffFromCurtain] = useState<boolean>(
     initialShouldPlay,
   );
+  const [navPulseKey, setNavPulseKey] = useState<number>(0);
   const [pendingExitUrl, setPendingExitUrl] = useState<string | null>(null);
   const lastExitTriggerRef = useRef<HTMLAnchorElement | null>(null);
 
@@ -292,9 +293,13 @@ export function App() {
   const handleNavigate = useCallback(
     (href: string) => {
       window.dispatchEvent(new CustomEvent("portfolio:close-inspection"));
+      if (!prefersReducedMotion) {
+        setNavPulseKey((prev) => prev + 1);
+      }
+      const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
       if (href === "#top") {
         if (lenisRef.current && !prefersReducedMotion) {
-          lenisRef.current.scrollTo(0, { duration: 0.9 });
+          lenisRef.current.scrollTo(0, { duration: 1.55, easing: easeOutCubic });
         } else {
           window.scrollTo({
             top: 0,
@@ -308,7 +313,7 @@ export function App() {
       const targetEl = document.querySelector<HTMLElement>(href);
       if (targetEl) {
         if (lenisRef.current && !prefersReducedMotion) {
-          lenisRef.current.scrollTo(targetEl, { duration: 0.9 });
+          lenisRef.current.scrollTo(targetEl, { duration: 1.55, easing: easeOutCubic });
         } else {
           targetEl.scrollIntoView({
             behavior: prefersReducedMotion ? "auto" : "smooth",
@@ -368,6 +373,19 @@ export function App() {
           <Act03About />
           <ContactSection id="contact" />
         </main>
+
+        <AnimatePresence>
+          {navPulseKey > 0 && !prefersReducedMotion && (
+            <motion.div
+              key={navPulseKey}
+              aria-hidden="true"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: [0, 0.2, 0] }}
+              transition={{ duration: 1.35, ease: [0.22, 1, 0.36, 1] }}
+              className="pointer-events-none fixed inset-0 z-30 bg-[#F3F1EC]"
+            />
+          )}
+        </AnimatePresence>
 
         <ExitConfirmModal
           url={pendingExitUrl}

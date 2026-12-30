@@ -83,7 +83,7 @@ export function Act02ScreeningRoom() {
           transition={
             prefersReducedMotion
               ? { duration: 0 }
-              : { duration: 0.95, ease: APPLE_SETTLE }
+              : { duration: 1.45, ease: [0.22, 1, 0.36, 1] }
           }
         >
           <PosterMasthead
