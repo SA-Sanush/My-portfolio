@@ -65,9 +65,9 @@ export function Act02ScreeningRoom() {
       ref={sectionRef}
       id="works"
       tabIndex={-1}
-      aria-label="Selected Works, Architectural Screening Room"
+      aria-label="Selected Works"
       data-testid="act02-screening-room"
-      className="relative w-full scroll-mt-[72px] overflow-x-clip bg-[#F3F1EC] pt-24 pb-0 outline-none md:pt-28 md:pb-0 lg:scroll-mt-[80px] lg:pt-28 lg:pb-0"
+      className="relative w-full scroll-mt-[72px] overflow-x-clip bg-[#F3F1EC] pt-12 pb-0 outline-none md:pt-14 md:pb-0 lg:scroll-mt-[80px] lg:pt-16 lg:pb-0"
     >
       <div
         aria-hidden="true"
@@ -96,7 +96,7 @@ export function Act02ScreeningRoom() {
 
           <EditorialLineReveal delay={0.1}>
             <p className="mx-auto my-0 mt-4 max-w-[76ch] text-center font-sans text-body-1 font-normal leading-[1.35] text-[#111110] md:mt-5">
-              Curated software, spatial interfaces, and interactive 3D systems.
+              Four web and 3D projects built for clients, coursework, and team delivery.
             </p>
           </EditorialLineReveal>
         </motion.header>

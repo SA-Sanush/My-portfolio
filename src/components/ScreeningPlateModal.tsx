@@ -154,7 +154,7 @@ export function ScreeningPlateModal({
               className="relative z-10 mx-auto w-full max-w-[1920px] px-6 pt-6 pb-16 md:px-12 md:pt-8 md:pb-24 lg:px-16"
             >
             {/* 1. Top Two-Column Title / Brand Header */}
-            <header className="grid grid-cols-1 items-start gap-x-10 gap-y-6 md:grid-cols-[minmax(0,1.45fr)_minmax(240px,0.75fr)]">
+            <header className="grid grid-cols-1 items-stretch gap-x-10 gap-y-6 md:grid-cols-[minmax(0,1.45fr)_minmax(240px,0.75fr)]">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 md:block">
                   {project.provenance && (
@@ -392,7 +392,7 @@ export function ScreeningPlateModal({
             <ContactSection
               insideModal
               scrollContainerRef={modalScrollRef}
-              className="relative z-10 mt-12 pb-24 md:mt-16 md:pb-28 lg:mt-20"
+              className="relative z-10 mt-6 pb-20 md:mt-8 md:pb-24 lg:mt-10"
             />
           </motion.div>
         </motion.div>

@@ -43,21 +43,23 @@ export const SCREENING_PROJECTS: readonly ScreeningProject[] = [
     problemStatement:
       "Showcasing multi-industry client work directly in the browser without relying on static decks.",
     thesis:
-      "Scroll-driven company portfolio and brand showcase built for theblyve (Believe and Live). Designed to pair calm motion pacing, interactive storytelling, and full-stack web engineering across multi-industry client work.",
+      "Company portfolio and brand showcase built for theblyve (Believe and Live), presenting client work across automotive, hospitality, culinary, and healthcare.",
     summary:
-      "Engineered a choreographed WebGL and editorial commerce experience pairing Draco-compressed 3D staging with fluid typography and zero-jank state transitions.",
-    role: "Designed and built brand, motion, and full-stack portfolio for theblyve.",
+      "Built a React and Three.js portfolio site with scroll-linked motion and responsive project sections.",
+    role: "Designed and built the brand site, 3D motion, and frontend showcase for theblyve.",
     whatIDid:
-      "Designed and built the company portfolio and brand experience for theblyve, combining scroll-driven storytelling, interactive 3D and motion transitions, and a modular multi-sector project showcase.",
+      "Designed and built the company portfolio for theblyve, covering layout, scroll-driven transitions, 3D and video staging, and multi-sector project pages.",
     whyIDidIt:
-      "Working across automotive, hospitality, culinary, and healthcare brands, theblyve needed a portfolio that proves design and engineering craft directly in the browser rather than relying on static decks.",
+      "Working across several industries, theblyve needed a live site where visitors can browse real work in the browser instead of downloading static pitch decks.",
     howIDidIt:
-      "Built a React and Tailwind CSS frontend with custom scroll-triggered motion, responsive video and 3D staging, and clean navigation that runs smoothly across desktop and mobile.",
+      "Used React, Three.js, Framer Motion, GSAP, and Tailwind CSS with responsive media staging for desktop and mobile screens.",
     stack: ["React", "Three.js", "Framer Motion", "GSAP", "Tailwind CSS"],
     outcome:
-      "Scroll-driven company flagship showcasing multi-industry client work at 60fps",
+      "Live company portfolio presenting multi-industry client work in the browser.",
+    resultStatus:
+      "Shipped and used as theblyve's main web showcase for prospective clients.",
     caption:
-      "theblyve (BELIEVE & LIVE): scroll-driven company flagship showcasing multi-industry client work.",
+      "Desktop view of theblyve portfolio home and project showcase.",
     video: assetUrl("videos/blyve_portfolio.mp4"),
     image: assetUrl("images/blyve-preview.jpg"),
     imageAlt:
@@ -74,16 +76,16 @@ export const SCREENING_PROJECTS: readonly ScreeningProject[] = [
     problemStatement:
       "Tracking daily moods consistently without clinical, repetitive check-in flows.",
     thesis:
-      "AI and machine learning powered mental wellness tracker built as an MCA mini project. Combines daily mood calibration, acoustic frequency resonance, and interactive scroll-driven 3D storytelling to turn emotional check-ins into a calm daily ritual.",
+      "Mental wellness tracker built as an MCA mini project, pairing daily mood check-ins with machine learning analysis, audio frequency presets, and interactive 3D views.",
     summary:
       "Built a full-stack web application combining Python machine learning mood analysis with an interactive React, Three.js, and WebGL frontend.",
     role: "Designed and built AI/ML mood analysis, UI/UX, and full-stack 3D interface.",
     whatIDid:
       "Designed and built DayTone, an AI and machine learning mental wellness tracker featuring daily emotional check-ins, acoustic frequency calibration, and a scroll-driven 3D interface.",
     whyIDidIt:
-      "Conventional mood trackers often feel clinical and repetitive, which causes people to drop off after a few days. For my MCA mini project, I wanted to pair machine learning mood insights with a sensory, calming interface that encourages consistent reflection.",
+      "Many mood trackers feel like dry clinical forms, so people stop logging after a few days. I built a simpler check-in flow with audio and 3D feedback to make daily use less tedious.",
     howIDidIt:
-      "Built a full-stack web application combining Python machine learning mood analysis with an interactive React, Three.js, and WebGL frontend, guiding users smoothly through Overview, Baseline, Resonance, Harmonics, and Sanctuary stages.",
+      "Built a full-stack web application combining Python machine learning mood analysis with an interactive React, Three.js, and WebGL frontend, guiding users through Overview, Baseline, Resonance, Harmonics, and Sanctuary stages.",
     stack: [
       "Python",
       "Machine Learning",
@@ -93,9 +95,11 @@ export const SCREENING_PROJECTS: readonly ScreeningProject[] = [
       "Tailwind CSS",
     ],
     outcome:
-      "MCA mini project pairing AI mood tracking with tactile 3D and acoustic wellness workflows",
+      "Working MCA mini project combining Python mood analysis with a React and Three.js web interface.",
+    resultStatus:
+      "Completed five-stage flow: Overview, Baseline, Resonance, Harmonics, and Sanctuary.",
     caption:
-      "DayTone: mental wellness tracker pairing ML mood analysis with 3D and acoustic calibration.",
+      "DayTone interface showing the mood check-in flow and 3D view.",
     video: assetUrl("videos/daytone.mp4"),
     architecturalMotif: "stepped-court",
   },
@@ -116,14 +120,16 @@ export const SCREENING_PROJECTS: readonly ScreeningProject[] = [
     whatIDid:
       "Designed and built the client-facing service and booking platform for theblyve.com, including service category filtering, the 6-D process breakdown, selected work cards, partner logos, and the project inquiry form.",
     whyIDidIt:
-      "Clients visiting theblyve needed a clear, structured way to explore specific marketing and design services, understand how projects are delivered, and book or inquire directly without friction.",
+      "Prospective clients needed a straightforward way to browse services, see the project process, and send an inquiry with the right scope.",
     howIDidIt:
-      "Structured a modular web application with interactive discipline filters, clear conversion actions like Book a Call and Get a Quote, and a guided inquiry form tailored to service selection and project scope.",
+      "Built a modular React and Next.js site with service filters, Book a Call and Get a Quote actions, and a guided project inquiry form.",
     stack: ["React", "Next.js", "Tailwind CSS", "TypeScript"],
     outcome:
-      "Live client booking and service inquiry platform for theblyve.com",
+      "Live service and inquiry site for theblyve.com.",
+    resultStatus:
+      "Deployed with discipline filters, a 6-D delivery breakdown, partner showcase, and direct inquiry form.",
     caption:
-      "theblyve Booking Platform: service filtering, 6-D delivery process, and direct inquiry flow.",
+      "Service filtering, delivery process, and inquiry flow on theblyve.com.",
     video: assetUrl("videos/blyve-booking.mp4"),
     architecturalMotif: "arch-monolith",
   },
@@ -149,9 +155,11 @@ export const SCREENING_PROJECTS: readonly ScreeningProject[] = [
       "Built a Flask web application with HTML, CSS, and JavaScript interfaces for uploading resumes, computing criteria scores and skill matches, saving user scan history, and exporting reports as PDF.",
     stack: ["Python", "Flask", "HTML", "CSS", "JavaScript"],
     outcome:
-      "Resume analyzer and role matching platform with scan history and PDF reports built during an ICT Academy of Kerala internship",
+      "Working Flask web app for resume scoring, skill matching, scan history, and PDF export.",
+    resultStatus:
+      "Delivered as team lead during the ICT Academy of Kerala internship.",
     caption:
-      "Talent Acquisition System: resume parsing, criteria scoring, role matching, and PDF export.",
+      "Resume upload, criteria breakdown, role matching, and PDF report export.",
     video: assetUrl("videos/tas.mp4"),
     architecturalMotif: "cantilever",
   },
