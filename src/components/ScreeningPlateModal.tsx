@@ -79,12 +79,12 @@ export function ScreeningPlateModal({
           exit={{
             opacity: 0,
             transition: {
-              duration: prefersReducedMotion ? 0 : 0.65,
-              delay: prefersReducedMotion ? 0 : 0.25,
+              duration: prefersReducedMotion ? 0 : 0.95,
+              delay: prefersReducedMotion ? 0 : 0.38,
               ease: [0.22, 1, 0.36, 1],
             },
           }}
-          transition={{ duration: prefersReducedMotion ? 0 : 0.45, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.75, ease: [0.22, 1, 0.36, 1] }}
           className="fixed inset-0 z-50 bg-[#181715]/50 backdrop-blur-[6px]"
         >
           <motion.div
@@ -109,15 +109,15 @@ export function ScreeningPlateModal({
                 : "inset(100% 0% 0% 0%)",
               opacity: prefersReducedMotion ? 0 : 0.98,
               transition: {
-                duration: prefersReducedMotion ? 0 : 0.72,
-                delay: prefersReducedMotion ? 0 : 0.14,
+                duration: prefersReducedMotion ? 0 : 1.15,
+                delay: prefersReducedMotion ? 0 : 0.22,
                 ease: [0.22, 1, 0.36, 1],
               },
             }}
             transition={
               prefersReducedMotion
                 ? { duration: 0 }
-                : { duration: 0.95, ease: [0.22, 1, 0.36, 1] }
+                : { duration: 1.55, ease: [0.22, 1, 0.36, 1] }
             }
             className="fixed inset-0 overflow-x-hidden overflow-y-auto overscroll-contain bg-[#F3F1EC] text-[#111110]"
           >
@@ -128,7 +128,7 @@ export function ScreeningPlateModal({
                 initial={{ scaleX: 0, opacity: 1 }}
                 animate={{ scaleX: 1, opacity: [1, 1, 0] }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 1.65, ease: [0.22, 1, 0.36, 1] }}
                 className="pointer-events-none sticky top-0 z-20 h-[2px] w-full origin-left bg-[#9E4428]"
               />
             )}
@@ -139,17 +139,17 @@ export function ScreeningPlateModal({
             />
 
             <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{
                 opacity: 0,
-                y: prefersReducedMotion ? 0 : 12,
-                transition: { duration: prefersReducedMotion ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] },
+                y: prefersReducedMotion ? 0 : 16,
+                transition: { duration: prefersReducedMotion ? 0 : 0.42, ease: [0.22, 1, 0.36, 1] },
               }}
               transition={
                 prefersReducedMotion
                   ? { duration: 0 }
-                  : { duration: 0.85, delay: 0.26, ease: [0.22, 1, 0.36, 1] }
+                  : { duration: 1.25, delay: 0.45, ease: [0.22, 1, 0.36, 1] }
               }
               className="relative z-10 mx-auto w-full max-w-[1920px] px-6 pt-6 pb-16 md:px-12 md:pt-8 md:pb-24 lg:px-16"
             >
