@@ -311,47 +311,30 @@ export function Act01Hero({
             className="block w-full"
           >
             <span className="block py-[4px]">
-              <span
+              <motion.span
                 data-testid="hero-masthead-text"
+                initial={shouldAnimateEntrance ? { opacity: 0, y: 10 } : false}
+                animate={
+                  !shouldAnimateEntrance || revealStarted
+                    ? { opacity: 1, y: 0 }
+                    : { opacity: 0, y: 10 }
+                }
+                transition={
+                  shouldAnimateEntrance
+                    ? {
+                        duration: 0.25,
+                        delay: 0,
+                        ease: APPLE_SETTLE,
+                      }
+                    : { duration: 0 }
+                }
                 style={
                   fittedFontPx !== null ? { fontSize: `${fittedFontPx}px` } : undefined
                 }
-                className="inline-block whitespace-nowrap text-left text-[min(var(--text-h1),calc((100vw-48px)*0.165))] leading-[0.95] tracking-[-0.02em] md:text-[min(var(--text-h1),calc((100vw-96px)*0.165))]"
+                className="inline-block whitespace-nowrap text-left text-[min(var(--text-h1),calc((100vw-48px)*0.165))] leading-[1.02] tracking-[-0.02em] will-change-[opacity,transform] md:text-[min(var(--text-h1),calc((100vw-96px)*0.165))]"
               >
-                {Array.from("DESIGN ENGINEER").map((ch, idx) =>
-                  ch === " " ? (
-                    <span key={`space-${idx}`}>{"\u00A0"}</span>
-                  ) : (
-                    <span
-                      key={`${ch}-${idx}`}
-                      className="inline-block overflow-hidden py-[0.03em] align-top"
-                    >
-                      <motion.span
-                        initial={
-                          shouldAnimateEntrance ? { y: "-108%" } : false
-                        }
-                        animate={
-                          !shouldAnimateEntrance || revealStarted
-                            ? { y: "0%" }
-                            : { y: "-108%" }
-                        }
-                        transition={
-                          shouldAnimateEntrance
-                            ? {
-                                duration: 2.0,
-                                delay: revealStarted ? 0.1 + idx * 0.055 : 0,
-                                ease: [0.22, 1, 0.36, 1],
-                              }
-                            : { duration: 0 }
-                        }
-                        className="inline-block will-change-transform"
-                      >
-                        {ch}
-                      </motion.span>
-                    </span>
-                  ),
-                )}
-              </span>
+                DESIGN ENGINEER
+              </motion.span>
             </span>
           </motion.span>
         </h1>
@@ -392,9 +375,8 @@ export function Act01Hero({
                   data-testid="hero-positioning"
                   className="m-0 max-w-[30ch] font-sans text-body-1 font-normal leading-[1.35] text-[#111110] md:max-w-[11.5rem] lg:max-w-[15rem] xl:max-w-[19rem] 2xl:max-w-[clamp(24rem,24vw,28rem)]"
                 >
-                  Creative frontend engineer and product designer building
-                  interactive web, 3D, and full-stack software for ambitious
-                  brands and product teams.
+                  I design and build React, Next.js, Three.js, and Python/Flask
+                  web applications, interfaces, and 3D showcases.
                 </p>
               </motion.div>
             </motion.div>
@@ -454,7 +436,7 @@ export function Act01Hero({
                         }
                       : { duration: 0 }
                   }
-                  className="meta-label mt-[16px] block text-[#C85A32]"
+                  className="meta-label mt-[16px] block text-[#9E4428]"
                 >
                   BASED IN KERALA
                 </motion.span>

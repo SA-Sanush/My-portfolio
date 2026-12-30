@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   SCREENING_PROJECTS,
@@ -9,7 +9,10 @@ import { assetUrl } from "../lib/assetUrl";
 import { EditorialLineReveal, MagneticUnderlineLink } from "./motion/TextPrimitives";
 import { PosterMasthead } from "./PosterMasthead";
 import { ScreeningPlateModal } from "./ScreeningPlateModal";
-import { StudioMonitorStage } from "./StudioMonitorStage";
+
+const StudioMonitorStage = lazy(() =>
+  import("./StudioMonitorStage").then((m) => ({ default: m.StudioMonitorStage })),
+);
 
 export function Act02ScreeningRoom() {
   const prefersReducedMotion = Boolean(useReducedMotion());
@@ -108,16 +111,27 @@ export function Act02ScreeningRoom() {
           data-testid={`screening-plate-${activeProject.id}`}
           className="relative h-[calc(100svh-72px)] min-h-[520px] w-full overflow-hidden lg:h-[calc(100dvh-80px)]"
         >
-          <StudioMonitorStage
-            activeIndex={activeIndex}
-            videoSrc={activeProject.video || assetUrl("videos/blyve_portfolio.mp4")}
-            posterSrc={activeProject.image}
-            title={activeProject.title}
-            plate={activeProject.plate}
-            prefersReducedMotion={prefersReducedMotion}
-            onInspect={(el) => handleOpenProject(activeProject, el)}
-            fullViewport
-          />
+          <Suspense
+            fallback={
+              <div
+                aria-hidden="true"
+                className="flex h-full w-full items-center justify-center bg-[#A4A29D]/20 font-meta text-meta uppercase tracking-[0.12em] text-[#4A4844]"
+              >
+                Loading studio
+              </div>
+            }
+          >
+            <StudioMonitorStage
+              activeIndex={activeIndex}
+              videoSrc={activeProject.video || assetUrl("videos/blyve_portfolio.mp4")}
+              posterSrc={activeProject.image}
+              title={activeProject.title}
+              plate={activeProject.plate}
+              prefersReducedMotion={prefersReducedMotion}
+              onInspect={(el) => handleOpenProject(activeProject, el)}
+              fullViewport
+            />
+          </Suspense>
 
           {/* Subtle 20px bottom edge feather blending wood floor seamlessly into #181715 About */}
           <div
@@ -158,6 +172,7 @@ export function Act02ScreeningRoom() {
                     >
                       {String(activeIndex + 1).padStart(2, "0")} /{" "}
                       {String(SCREENING_PROJECTS.length).padStart(2, "0")}
+                      {activeProject.provenance ? `, ${activeProject.provenance}` : ""}
                     </motion.p>
                   </AnimatePresence>
                 </div>
@@ -185,7 +200,13 @@ export function Act02ScreeningRoom() {
                     className="mt-2 flex flex-col items-start"
                   >
                     <h3 className="m-0 pb-1 font-masthead text-[clamp(30px,3.6vw,60px)] font-extrabold leading-[1.08] tracking-[-0.015em] text-[#F3F1EC] [text-shadow:0_2px_12px_rgba(17,17,16,0.45)]">
-                      {activeProject.title}
+                      <button
+                        type="button"
+                        onClick={(e) => handleOpenProject(activeProject, e.currentTarget)}
+                        className="cursor-pointer bg-transparent p-0 text-left font-inherit text-inherit transition-opacity duration-200 hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F3F1EC]"
+                      >
+                        {activeProject.title}
+                      </button>
                     </h3>
 
                     <p className="m-0 mt-1 font-meta text-meta font-medium uppercase tracking-[0.08em] text-[rgba(243,241,236,0.86)] [text-shadow:0_1px_6px_rgba(17,17,16,0.45)]">

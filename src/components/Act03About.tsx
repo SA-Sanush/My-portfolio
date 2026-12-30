@@ -83,7 +83,7 @@ export function Act03About() {
 
               <EditorialLineReveal delay={0.28} amount={0.2}>
                 <p className="m-0 mt-6 max-w-[34ch] font-sans text-body-1 font-normal leading-[1.38] text-[#C9C4BA]">
-                  Every interface is treated like a quiet exhibition space,
+                  Every interface is treated like an exhibition space,
                   stripped of decorative clutter, paced with physical motion, and
                   built to feel immediate on any screen.
                 </p>

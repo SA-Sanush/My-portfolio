@@ -105,6 +105,11 @@ export function ScreeningPlateModal({
             {/* 1. Top Title / Brand Header */}
             <header className="flex flex-col gap-[16px] md:flex-row md:items-start md:justify-between">
               <div>
+                {project.provenance && (
+                  <p className="m-0 mb-2 font-meta text-meta font-medium uppercase tracking-[0.12em] text-[#9E4428]">
+                    {project.provenance}, {project.year}
+                  </p>
+                )}
                 <h2
                   id="screening-modal-title"
                   data-testid="inspection-project-title"
@@ -113,8 +118,14 @@ export function ScreeningPlateModal({
                   <MaskedDisplayReveal text={project.title} trigger="mount" settle />
                 </h2>
 
-                <EyebrowReveal trigger="mount" delay={0.08}>
-                  <p className="m-0 font-meta text-meta uppercase tracking-[0.08em] text-[#C85A32]">
+                {project.problemStatement && (
+                  <p className="m-0 mt-1 max-w-[54ch] font-sans text-body-1 font-normal leading-[1.38] text-[#111110]">
+                    {project.problemStatement}
+                  </p>
+                )}
+
+                <EyebrowReveal trigger="mount" delay={0.04}>
+                  <p className="m-0 mt-3 font-meta text-meta uppercase tracking-[0.08em] text-[#9E4428]">
                     {project.disciplines.join(", ")}
                   </p>
                 </EyebrowReveal>
@@ -135,10 +146,35 @@ export function ScreeningPlateModal({
               </MagneticUnderlineLink>
             </header>
 
-            {/* 2. Project Video / Media Reel */}
-            <div
+            {/* Outcome Summary First (Fix 07) & Optional Constraint Slot (Fix 09) */}
+            <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-12 md:gap-8">
+              <div className={project.constraint ? "md:col-span-7" : "md:col-span-12"}>
+                <span className="meta-label block tracking-[0.1em] text-[#9E4428]">
+                  OUTCOME
+                </span>
+                <p
+                  data-testid="inspection-outcome-top"
+                  className="m-0 mt-1 max-w-[60ch] font-sans text-link font-normal leading-[1.4] text-[#111110]"
+                >
+                  {project.outcome}
+                </p>
+              </div>
+              {project.constraint && (
+                <div className="md:col-span-5">
+                  <span className="meta-label block tracking-[0.1em] text-[#9E4428]">
+                    CONSTRAINT
+                  </span>
+                  <p className="m-0 mt-1 max-w-[46ch] font-sans text-link font-normal leading-[1.4] text-[#4A4844]">
+                    {project.constraint}
+                  </p>
+                </div>
+              )}
+            </div>
+
+            {/* 2. Flat, Legible Project Video / Media Reel + Functional Caption (Fix 04 & Fix 16) */}
+            <figure
               data-testid="inspection-media-reel"
-              className="mt-5 md:mt-6"
+              className="m-0 mt-5 md:mt-6"
             >
               {project.video ? (
                 <ScreeningMonitor
@@ -163,7 +199,12 @@ export function ScreeningPlateModal({
                   )}
                 </div>
               )}
-            </div>
+              {project.caption && (
+                <figcaption className="m-0 mt-3 font-sans text-meta font-normal leading-[1.45] text-[#4A4844]">
+                  {project.caption}
+                </figcaption>
+              )}
+            </figure>
 
             {/* 3. Role Block */}
             <section
@@ -173,11 +214,11 @@ export function ScreeningPlateModal({
             >
               <div className="md:col-span-4">
                 <EyebrowReveal delay={0.04}>
-                  <span className="meta-label block tracking-[0.1em] text-[#C85A32]">
+                  <span className="meta-label block tracking-[0.1em] text-[#9E4428]">
                     ROLE
                   </span>
                 </EyebrowReveal>
-                <EditorialLineReveal delay={0.08}>
+                <EditorialLineReveal delay={0.06}>
                   <p
                     data-testid="inspection-role-value"
                     className="m-0 mt-[8px] font-sans text-link font-normal leading-[1.4] text-[#111110]"
@@ -188,12 +229,12 @@ export function ScreeningPlateModal({
               </div>
 
               <div className="md:col-span-4">
-                <EyebrowReveal delay={0.08}>
-                  <span className="meta-label block tracking-[0.1em] text-[#C85A32]">
+                <EyebrowReveal delay={0.06}>
+                  <span className="meta-label block tracking-[0.1em] text-[#9E4428]">
                     STACK
                   </span>
                 </EyebrowReveal>
-                <EditorialLineReveal delay={0.12}>
+                <EditorialLineReveal delay={0.08}>
                   <p
                     data-testid="inspection-stack-value"
                     className="m-0 mt-[8px] font-sans text-link font-normal leading-[1.4] text-[#111110]"
@@ -206,18 +247,18 @@ export function ScreeningPlateModal({
               </div>
 
               <div className="md:col-span-4">
-                <EyebrowReveal delay={0.12}>
-                  <span className="meta-label block tracking-[0.1em] text-[#C85A32]">
-                    OUTCOME
+                <EyebrowReveal delay={0.08}>
+                  <span className="meta-label block tracking-[0.1em] text-[#9E4428]">
+                    CONTACT
                   </span>
                 </EyebrowReveal>
-                <EditorialLineReveal delay={0.16}>
-                  <p
-                    data-testid="inspection-outcome-value"
-                    className="m-0 mt-[8px] font-sans text-link font-normal leading-[1.4] text-[#111110]"
+                <EditorialLineReveal delay={0.1}>
+                  <a
+                    href="mailto:sasanush86@gmail.com"
+                    className="m-0 mt-[8px] inline-block break-all font-sans text-link font-normal leading-[1.4] text-[#111110] underline decoration-[#111110] underline-offset-4 transition-colors duration-200 hover:text-[#9E4428]"
                   >
-                    {project.outcome}
-                  </p>
+                    sasanush86@gmail.com
+                  </a>
                 </EditorialLineReveal>
               </div>
             </section>
@@ -230,12 +271,12 @@ export function ScreeningPlateModal({
             >
               {briefSections.map((section, idx) => (
                 <div key={section.id} data-testid={`inspection-brief-${section.id}`}>
-                  <EyebrowReveal delay={0.05 * idx}>
-                    <h3 className="m-0 font-meta text-meta font-medium uppercase tracking-[0.1em] text-[#C85A32]">
+                  <EyebrowReveal delay={0.04 * idx}>
+                    <h3 className="m-0 font-meta text-meta font-medium uppercase tracking-[0.1em] text-[#9E4428]">
                       {section.label}
                     </h3>
                   </EyebrowReveal>
-                  <EditorialLineReveal delay={0.08 + 0.05 * idx}>
+                  <EditorialLineReveal delay={0.06 + 0.04 * idx}>
                     <p className="m-0 mt-[12px] max-w-[34ch] font-sans text-body-1 font-normal leading-[1.4] text-[#111110]">
                       {section.body}
                     </p>
@@ -243,6 +284,58 @@ export function ScreeningPlateModal({
                 </div>
               ))}
             </section>
+
+            {/* Optional Finding -> Decision 2-Column Strip (Fix 10) */}
+            {project.findingDecisions && project.findingDecisions.length > 0 && (
+              <section
+                aria-label="Findings and Decisions"
+                className="mt-10 grid grid-cols-1 gap-6 border-t border-[#D8D5CE] pt-8 md:mt-12 md:grid-cols-2 md:gap-10"
+              >
+                {project.findingDecisions.map((item, i) => (
+                  <div key={i} className="grid grid-cols-2 gap-4">
+                    <div>
+                      <span className="meta-label block tracking-[0.1em] text-[#9E4428]">
+                        FINDING
+                      </span>
+                      <p className="m-0 mt-1 font-sans text-link leading-[1.4] text-[#4A4844]">
+                        {item.finding}
+                      </p>
+                    </div>
+                    <div>
+                      <span className="meta-label block tracking-[0.1em] text-[#9E4428]">
+                        DECISION
+                      </span>
+                      <p className="m-0 mt-1 font-sans text-link leading-[1.4] text-[#111110]">
+                        {item.decision}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </section>
+            )}
+
+            {/* Optional Rejected Option (Fix 13) & Factual Result Footer (Fix 14) */}
+            <div className="mt-10 border-t border-[#D8D5CE] pt-8 md:mt-12">
+              {project.rejectedOption && (
+                <div className="mb-6">
+                  <span className="meta-label block tracking-[0.1em] text-[#9E4428]">
+                    REJECTED OPTION
+                  </span>
+                  <p className="m-0 mt-1 max-w-[60ch] font-sans text-link leading-[1.4] text-[#4A4844]">
+                    {project.rejectedOption}
+                  </p>
+                </div>
+              )}
+              <span className="meta-label block tracking-[0.1em] text-[#9E4428]">
+                RESULT
+              </span>
+              <p
+                data-testid="inspection-outcome-value"
+                className="m-0 mt-1 max-w-[64ch] font-sans text-link font-normal leading-[1.4] text-[#111110]"
+              >
+                {project.resultStatus || project.outcome}
+              </p>
+            </div>
           </div>
 
           <ContactSection

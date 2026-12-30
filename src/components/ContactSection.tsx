@@ -109,15 +109,19 @@ export function ContactSection({
             <p
               className={`m-0 max-w-[34ch] font-sans text-body-1 font-normal leading-[1.38] ${inkTextClass}`}
             >
-              Available for select product, 3D, and full-stack engineering
-              partnerships.
+              Based in Kerala, open to remote and product engineering roles.
             </p>
           </EditorialLineReveal>
 
           <EyebrowReveal delay={0.14}>
-            <span className="meta-label mt-8 block tracking-[0.1em] text-[#C85A32]">
-              BASED IN KERALA
-            </span>
+            <a
+              href={`mailto:${EMAIL_ADDRESS}`}
+              className={`meta-label mt-8 inline-block tracking-[0.1em] ${
+                isDarkSurface ? "text-[#EA7B52]" : "text-[#9E4428]"
+              } hover:underline`}
+            >
+              {EMAIL_ADDRESS}
+            </a>
           </EyebrowReveal>
         </div>
 
