@@ -8,8 +8,6 @@ interface HeroBackdropVectorProps {
   scrollOpacity: MotionValue<number>;
 }
 
-const SCULPTURAL_EASE = [0.14, 1, 0.22, 1] as const;
-
 /**
  * Single-color architectural arch silhouette (`#ECE8DF` soft plaster, `z-[5]`)
  * centered behind the Page 1 portrait (`z-10`) to frame the head and shoulders evenly.
@@ -47,9 +45,9 @@ export function HeroBackdropVector({
         transition={
           shouldAnimateEntrance
             ? {
-                duration: 0.75,
-                delay: revealStarted ? 1.78 : 0,
-                ease: SCULPTURAL_EASE,
+                duration: 1.05,
+                delay: revealStarted ? 2.32 : 0,
+                ease: [0.32, 0, 0.18, 1],
               }
             : { duration: 0 }
         }

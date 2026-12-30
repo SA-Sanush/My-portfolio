@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useIsPresent } from "framer-motion";
 import type { IntroPhase } from "./LoadingScreen";
-import { APPLE_EASE, APPLE_MICRO, APPLE_SETTLE } from "../lib/motion";
+import { APPLE_EASE, APPLE_MICRO } from "../lib/motion";
 
 const EMAIL_ADDRESS = "sasanush86@gmail.com";
 const COPY_RESET_MS = 1800;
@@ -220,7 +220,7 @@ export function Header({
         : { opacity: 0, y: -14 }
       : { opacity: 1, y: 0 },
     transition: shouldAnimateEntrance
-      ? { duration: 0.65, delay: revealStarted ? 4.6 : 0, ease: APPLE_SETTLE }
+      ? { duration: 0.9, delay: revealStarted ? 6.32 : 0, ease: [0.32, 0, 0.18, 1] as const }
       : { duration: 0 },
   } as const;
 
@@ -466,9 +466,9 @@ export function Header({
                     : { opacity: 1, y: 0 }
                 }
                 transition={{
-                  duration: shouldAnimateEntrance ? 0.65 : 0,
-                  delay: shouldAnimateEntrance && revealStarted ? 4.6 : 0,
-                  ease: APPLE_SETTLE,
+                  duration: shouldAnimateEntrance ? 0.9 : 0,
+                  delay: shouldAnimateEntrance && revealStarted ? 6.32 : 0,
+                  ease: [0.32, 0, 0.18, 1],
                 }}
                 onAnimationComplete={() => {
                   if (phase === "revealing" && handoffFromCurtain) {
@@ -518,9 +518,9 @@ export function Header({
                 transition={
                   shouldAnimateEntrance
                     ? {
-                        duration: 0.65,
-                        delay: revealStarted ? 4.64 + idx * 0.04 : 0,
-                        ease: APPLE_SETTLE,
+                        duration: 0.9,
+                        delay: revealStarted ? 6.4 + idx * 0.06 : 0,
+                        ease: [0.32, 0, 0.18, 1],
                       }
                     : { duration: 0 }
                 }

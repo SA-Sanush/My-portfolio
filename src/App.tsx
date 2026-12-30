@@ -15,7 +15,7 @@ import {
 
 const SEAL_BREATH_MS = 220;
 const FADE_OUT_MS = 220;
-const REVEAL_FALLBACK_MS = 5800;
+const REVEAL_FALLBACK_MS = 8000;
 
 function useMediaQuery(query: string): boolean {
   const subscribe = useCallback(

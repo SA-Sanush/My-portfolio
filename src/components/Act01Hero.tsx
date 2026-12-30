@@ -1,7 +1,6 @@
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { HERO_PORTRAIT_PATH } from "../hooks/usePreloadProgress";
-import { APPLE_SETTLE } from "../lib/motion";
 import { HeroBackdropVector } from "./HeroBackdropVector";
 
 const DISCIPLINES = [
@@ -254,9 +253,9 @@ export function Act01Hero({
       : { opacity: 1, y: 0 },
     transition: shouldAnimateEntrance
       ? {
-          duration: 0.65,
-          delay: revealStarted ? 3.8 : 0,
-          ease: [0.16, 1, 0.3, 1] as const,
+          duration: 0.9,
+          delay: revealStarted ? 5.2 : 0,
+          ease: [0.32, 0, 0.18, 1] as const,
         }
       : { duration: 0 },
   } as const;
@@ -338,9 +337,9 @@ export function Act01Hero({
                         transition={
                           shouldAnimateEntrance
                             ? {
-                                duration: 0.95,
-                                delay: revealStarted ? 0.05 + idx * 0.045 : 0,
-                                ease: [0.22, 1, 0.36, 1],
+                                duration: 1.25,
+                                delay: revealStarted ? 0.08 + idx * 0.055 : 0,
+                                ease: [0.32, 0, 0.18, 1],
                               }
                             : { duration: 0 }
                         }
@@ -381,9 +380,9 @@ export function Act01Hero({
                 transition={
                   shouldAnimateEntrance
                     ? {
-                        duration: 0.65,
-                        delay: revealStarted ? 3.68 : 0,
-                        ease: APPLE_SETTLE,
+                        duration: 0.9,
+                        delay: revealStarted ? 4.96 : 0,
+                        ease: [0.32, 0, 0.18, 1],
                       }
                     : { duration: 0 }
                 }
@@ -416,9 +415,9 @@ export function Act01Hero({
                 transition={
                   shouldAnimateEntrance
                     ? {
-                        duration: 0.65,
-                        delay: revealStarted ? 3.72 : 0,
-                        ease: APPLE_SETTLE,
+                        duration: 0.9,
+                        delay: revealStarted ? 5.04 : 0,
+                        ease: [0.32, 0, 0.18, 1],
                       }
                     : { duration: 0 }
                 }
@@ -447,9 +446,9 @@ export function Act01Hero({
                   transition={
                     shouldAnimateEntrance
                       ? {
-                          duration: 0.65,
-                          delay: revealStarted ? 3.76 : 0,
-                          ease: APPLE_SETTLE,
+                          duration: 0.9,
+                          delay: revealStarted ? 5.12 : 0,
+                          ease: [0.32, 0, 0.18, 1],
                         }
                       : { duration: 0 }
                   }
@@ -559,9 +558,9 @@ export function Act01Hero({
             transition={
               shouldAnimateEntrance
                 ? {
-                    duration: 0.85,
-                    delay: revealStarted ? 2.68 : 0,
-                    ease: APPLE_SETTLE,
+                    duration: 1.15,
+                    delay: revealStarted ? 3.59 : 0,
+                    ease: [0.32, 0, 0.18, 1],
                   }
                 : { duration: 0 }
             }
