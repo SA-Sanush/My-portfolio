@@ -73,35 +73,86 @@ export function ScreeningPlateModal({
     <AnimatePresence>
       {project && (
         <motion.div
-          ref={modalScrollRef}
           key="screening-modal-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="screening-modal-title"
-          data-testid="screening-modal-dialog"
-          data-lenis-prevent=""
-          data-lenis-prevent-wheel=""
-          data-lenis-prevent-touch=""
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={prefersReducedMotion ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
           exit={{
             opacity: 0,
-            y: prefersReducedMotion ? 0 : 12,
-            transition: { duration: prefersReducedMotion ? 0 : 0.65, ease: [0.22, 1, 0.36, 1] },
+            transition: {
+              duration: prefersReducedMotion ? 0 : 0.65,
+              delay: prefersReducedMotion ? 0 : 0.25,
+              ease: [0.22, 1, 0.36, 1],
+            },
           }}
-          transition={
-            prefersReducedMotion
-              ? { duration: 0 }
-              : { duration: 1.0, ease: [0.22, 1, 0.36, 1] }
-          }
-          className="fixed inset-0 z-50 overflow-x-hidden overflow-y-auto overscroll-contain bg-[#F3F1EC] text-[#111110]"
+          transition={{ duration: prefersReducedMotion ? 0 : 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="fixed inset-0 z-50 bg-[#181715]/50 backdrop-blur-[6px]"
         >
-          <div
-            aria-hidden="true"
-            className="obsidian-grain pointer-events-none fixed inset-0"
-          />
+          <motion.div
+            ref={modalScrollRef}
+            key="screening-modal-sheet"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="screening-modal-title"
+            data-testid="screening-modal-dialog"
+            data-lenis-prevent=""
+            data-lenis-prevent-wheel=""
+            data-lenis-prevent-touch=""
+            initial={
+              prefersReducedMotion
+                ? false
+                : { clipPath: "inset(100% 0% 0% 0%)", opacity: 0.98 }
+            }
+            animate={{ clipPath: "inset(0% 0% 0% 0%)", opacity: 1 }}
+            exit={{
+              clipPath: prefersReducedMotion
+                ? "inset(0% 0% 0% 0%)"
+                : "inset(100% 0% 0% 0%)",
+              opacity: prefersReducedMotion ? 0 : 0.98,
+              transition: {
+                duration: prefersReducedMotion ? 0 : 0.72,
+                delay: prefersReducedMotion ? 0 : 0.14,
+                ease: [0.22, 1, 0.36, 1],
+              },
+            }}
+            transition={
+              prefersReducedMotion
+                ? { duration: 0 }
+                : { duration: 0.95, ease: [0.22, 1, 0.36, 1] }
+            }
+            className="fixed inset-0 overflow-x-hidden overflow-y-auto overscroll-contain bg-[#F3F1EC] text-[#111110]"
+          >
+            {/* Subtle architectural terracotta leading edge rule during reveal */}
+            {!prefersReducedMotion && (
+              <motion.div
+                aria-hidden="true"
+                initial={{ scaleX: 0, opacity: 1 }}
+                animate={{ scaleX: 1, opacity: [1, 1, 0] }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
+                className="pointer-events-none sticky top-0 z-20 h-[2px] w-full origin-left bg-[#9E4428]"
+              />
+            )}
 
-          <div className="relative z-10 mx-auto w-full max-w-[1920px] px-6 pt-6 pb-16 md:px-12 md:pt-8 md:pb-24 lg:px-16">
+            <div
+              aria-hidden="true"
+              className="obsidian-grain pointer-events-none fixed inset-0"
+            />
+
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{
+                opacity: 0,
+                y: prefersReducedMotion ? 0 : 12,
+                transition: { duration: prefersReducedMotion ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] },
+              }}
+              transition={
+                prefersReducedMotion
+                  ? { duration: 0 }
+                  : { duration: 0.85, delay: 0.26, ease: [0.22, 1, 0.36, 1] }
+              }
+              className="relative z-10 mx-auto w-full max-w-[1920px] px-6 pt-6 pb-16 md:px-12 md:pt-8 md:pb-24 lg:px-16"
+            >
             {/* 1. Top Title / Brand Header */}
             <header className="flex flex-col gap-[16px] md:flex-row md:items-start md:justify-between">
               <div>
@@ -336,13 +387,14 @@ export function ScreeningPlateModal({
                 {project.resultStatus || project.outcome}
               </p>
             </div>
-          </div>
+            </motion.div>
 
-          <ContactSection
-            insideModal
-            scrollContainerRef={modalScrollRef}
-            className="relative z-10 mt-12 pb-24 md:mt-16 md:pb-28 lg:mt-20"
-          />
+            <ContactSection
+              insideModal
+              scrollContainerRef={modalScrollRef}
+              className="relative z-10 mt-12 pb-24 md:mt-16 md:pb-28 lg:mt-20"
+            />
+          </motion.div>
         </motion.div>
       )}
     </AnimatePresence>
